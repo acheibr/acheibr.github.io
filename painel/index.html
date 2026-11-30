@@ -99,7 +99,7 @@ async function carregar(){
    if(promo&&(!dt||dt>=hoje)){x.promo=promo;x.bf=bf;x.dt=dt;x.dias=dt?Math.round((dt-hoje)/864e5):null;x.prem=/premium|achei\+|business|empresa/i.test(x.pl)||/papo\s*26/i.test(g(r,"cod"));const naCamp=CAMP.re.test(g(r,"camp")+" "+g(r,"esp"))||!dt;if(naCamp&&x.prem&&hoje<=CAMP.ate&&!PB[slug(n)+"|"+HJ])S.bf.push(x)}S.cup.push(x)}
  });
  S.sto.sort((a,b)=>b.row-a.row);
- S.cup.sort((a,b)=>a.row-b.row);
+ S.cup.sort((a,b)=>{const k=x=>x.dt?0:x.promo?1:2;return k(a)-k(b)||(a.dt&&b.dt?a.dt-b.dt:0)||a.row-b.row});
  const av=x=>`<span class="av"${x.img?` style="background-image:url('${x.img}')"`:""}>${x.img?"":esc(x.n.trim()[0].toUpperCase())}</span>`;
  const btn=(href,txt,o)=>href?`<a class="b${o?" o":""}" href="${href}" target="_blank" rel="noopener">${txt}</a>`:`<span class="b o" style="opacity:.5">conferir nº</span>`;
  const it=(x,sub,b)=>`<div class="it">${av(x)}<div class="tx"><b>${esc(x.n)}${x.bf?'<span class="t">Black Friday</span>':""}</b><small>${sub}</small></div>${b}</div>`;
