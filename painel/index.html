@@ -42,6 +42,7 @@ h2 i{width:10px;height:10px;border-radius:50%;background:var(--c);display:inline
 <script>
 const SENHA="achei26";
 const CSV="https://docs.google.com/spreadsheets/d/e/2PACX-1vTc0kq5yHCbxRU2aqVcil19asOjla4YAFFBDY07HCz1sBdCL7zfvTq5Guv66pJvoK9nlYHGIW-qNPMn/pub?gid=1724896666&single=true&output=csv";
+function papo26(r){if(!r||!r.some(v=>/papo\s*26/i.test(v||"")))return false;const s=String(r[0]||"").trim();let m=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/),d=null;if(m)d=new Date(+m[3],+m[2]-1,+m[1]);else if((m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/)))d=new Date(+m[1],+m[2]-1,+m[3]);if(!d||isNaN(d))return true;return d<=new Date(2027,0,31,23,59,59)}
 const SHEET="https://docs.google.com/spreadsheets/d/1JJnKN23H3TjAP2ShxGy0q2-zgWq7BfeEhBeBrUk5seo/edit#gid=1724896666&range=A";
 const gate=document.getElementById("gate"),app=document.getElementById("app");
 function abrir(){gate.style.display="none";app.style.display="block";carregar()}
@@ -98,7 +99,7 @@ async function carregar(){
   if(/^sim/i.test(g(r,"logo"))||EV["log|"+slug(n)])S.log.push(x);
   const tpn=nz(g(r,"tp")),pvv=g(r,"pv"),pct=(pvv.match(/(\d{1,2})/)||[])[1];const promo=/nao quero|nenhum/.test(tpn)?"":/frete/.test(tpn)?"Frete grátis":/grat|primeir/.test(tpn)?"1º atendimento grátis":/brinde/.test(tpn)?(/[a-zà-ú]{4}/i.test(pvv)?"🎁 "+pvv:"Brinde"):(/desconto|%/.test(tpn)&&pct)?pct+"% de desconto":(/bonus|euro|€/.test(tpn)&&pct)?"€"+pct+" de bônus":(pvv||g(r,"tp"));
   if(x.aprov){const dt=promo?data(g(r,"ate2")||g(r,"ate1")):null;const bf=/black/i.test(g(r,"camp")+" "+g(r,"esp"));x.promo="";x.bf=false;x.dt=null;x.dias=null;
-   if(promo&&(!dt||dt>=hoje)){x.promo=promo;x.bf=bf;x.dt=dt;x.dias=dt?Math.round((dt-hoje)/864e5):null;x.prem=/premium|achei\+|business|empresa/i.test(x.pl)||(/papo\s*26/i.test(g(r,"cod"))||r.some(v=>/papo\s*26/i.test(v||"")));const naCamp=CAMP.re.test(g(r,"camp")+" "+g(r,"esp"))||!dt;if(naCamp&&x.prem&&hoje<=CAMP.ate&&!PB[slug(n)+"|"+HJ])S.bf.push(x)}S.cup.push(x)}
+   if(promo&&(!dt||dt>=hoje)){x.promo=promo;x.bf=bf;x.dt=dt;x.dias=dt?Math.round((dt-hoje)/864e5):null;x.prem=/premium|achei\+|business|empresa/i.test(x.pl)||papo26(r);const naCamp=CAMP.re.test(g(r,"camp")+" "+g(r,"esp"))||!dt;if(naCamp&&x.prem&&hoje<=CAMP.ate&&!PB[slug(n)+"|"+HJ])S.bf.push(x)}S.cup.push(x)}
  });
  S.sto.sort((a,b)=>b.row-a.row);
  S.cup.sort((a,b)=>{const k=x=>x.dt?0:x.promo?1:2;return k(a)-k(b)||(a.dt&&b.dt?a.dt-b.dt:0)||a.row-b.row});
