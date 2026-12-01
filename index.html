@@ -806,7 +806,7 @@ w.insertAdjacentHTML('beforeend','<svg class="gorro" viewBox="0 0 100 80" style=
   else fetch(U,{method:"POST",mode:"no-cors",keepalive:true,body:b})}catch(e){}}
  function wrap(){var f=window.abrirFicha;if(typeof f==="function"&&!f.__cl){var w=function(i){var x=(window._N||[])[i];atual=x?x.n:null;conta(atual);return f.apply(this,arguments)};w.__cl=1;window.abrirFicha=w}}
  wrap();var t=0,iv=setInterval(function(){wrap();if(++t>60)clearInterval(iv)},1000);
- document.addEventListener("click",function(e){wrap();var a=e.target.closest&&e.target.closest("a[href]");if(!a||a.getAttribute("href")==="#")return;
+ document.addEventListener("click",function(e){wrap();var cc=e.target.closest&&e.target.closest("#bizgrid [data-i]");if(cc){var xx=(window._N||[])[+cc.getAttribute("data-i")];if(xx){atual=xx.n;conta(xx.n)}}var a=e.target.closest&&e.target.closest("a[href]");if(!a||a.getAttribute("href")==="#")return;
   var o=document.getElementById("fichaOv");
   if(o&&o.contains(a)){conta(atual);return}
   var c=a.closest("[data-i]");if(c){var x=(window._N||[])[+c.getAttribute("data-i")];if(x)conta(x.n)}},true);
