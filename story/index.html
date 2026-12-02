@@ -19,7 +19,7 @@ p{margin:0;color:#4A5470;font-size:15px;line-height:1.45}
 input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid #C9D3F2;font:16px Outfit,sans-serif}
 #lista a{display:block;padding:10px 12px;background:#fff;border-radius:10px;margin-top:6px;color:#2246C6;text-decoration:none;font-weight:600;text-align:left}
 .dica{font-size:13px;color:#6B7390}
-.cli .tg,.cli #bWa,.cli #bPost,.cli a.b3,.cli #busca{display:none!important}.cli h1{font-size:0}.cli h1:after{content:"Seu story do achei!BR 🎄";font-size:28px}</style>
+.cli .tg,.cli #bWa,.cli #bPost,.cli a.b3,.cli #busca,.cli #zBox{display:none!important}.cli h1{font-size:0}.cli h1:after{content:"Seu story do achei!BR 🎄";font-size:28px}</style>
 </head><body><div class="w">
 <h1>Central de stories 🎄</h1>
 <div id="busca" style="display:none;width:100%"><p style="margin:6px 0 10px">Os mais novos aparecem em cima:</p><input id="q" placeholder="Buscar pelo nome…" autocomplete="off"><div id="lista"></div></div>
@@ -144,7 +144,7 @@ function draw(){if(modo==="bf")return drawBF();if(modo==="na")return drawNA();co
  if(IC){const iw=258,ih=iw*IC.height/IC.width;x.drawImage(IC,90,1700,iw,ih)}
  [["#0A6B35",0],["#FFD95E",1],["#14213D",2]].forEach(([c,i])=>{x.fillStyle=c;x.fillRect(i*W/3,H-22,W/3+1,22)});
  upCap();const url=cv.toDataURL("image/png");document.getElementById("out").src=url;const a=document.getElementById("bDown");a.href=url;a.download="story-acheibr-"+cur.s+".png";window._cv=cv}
-async function show(b){cur=b;document.getElementById("busca").style.display="none";document.getElementById("selo").style.display="flex";msg.textContent="";history.replaceState(null,"","?n="+b.s+(modo=="e"?"&m=e":""));
+async function show(b){cur=b;document.getElementById("busca").style.display="none";document.getElementById("selo").style.display="flex";msg.textContent="";history.replaceState(null,"","?n="+b.s);
  if(!LN){try{LN=await img("logo-natal.png")}catch(e){}}if(!IC){try{IC=await img("icones.png")}catch(e){}}
  OY=0.5;LB=null;if(b.id){try{LB=await img("https://lh3.googleusercontent.com/d/"+b.id+"=w1200")}catch(e){LB=null}LB0=LB;AJ=ajParse(b.aj);zSet();if(LB&&AJ){try{LB=ajProc(LB,AJ)}catch(e){}}if(LB&&LB.height>LB.width*1.05)OY=0.12;const sl=document.getElementById("oy");if(sl)sl.value=Math.round(OY*100)}FIT="in";try{const sv=JSON.parse(localStorage.getItem("ab_fit")||"{}")[b.s];if(sv){FIT=sv.f;OY=sv.oy;const sl=document.getElementById("oy");if(sl)sl.value=Math.round(OY*100)}}catch(e){}fitUI();
  upd();try{await Promise.all(["600 88px Fraunces","italic 600 88px Fraunces","700 44px Outfit"].map(f=>document.fonts.load(f)))}catch(e){}draw()}
@@ -165,6 +165,6 @@ function busca(){if(SOBF){const p=document.querySelector("#busca p");if(p)p.inne
   const it=b=>{const a=document.createElement("a");a.href="?n="+b.s+(SOBF?"&m=bf":"");a.innerHTML=(P[b.s]?"✅ ":"🆕 ")+b.n+(b.ts?' <span style="font-weight:400;color:#8A93AB;font-size:13px">· '+b.ts+'</span>':"");a.onclick=e=>{e.preventDefault();show(b)};l.appendChild(a)};
   const novos=L.filter(b=>!P[b.s]),feitos=L.filter(b=>P[b.s]);if(novos.length){mk("PARA POSTAR ("+novos.length+")");novos.forEach(it)}if(feitos.length){mk("JÁ POSTADOS ("+feitos.length+")");feitos.forEach(it)}};q.oninput=r;r()}
 const SOBF=new URLSearchParams(location.search).get("c")==="bf"||new URLSearchParams(location.search).get("m")==="bf";if(new URLSearchParams(location.search).get("m")==="bf")modo="bf";if(new URLSearchParams(location.search).get("m")==="na")modo="na";
-(async()=>{const MQ=new URLSearchParams(location.search).get("m");if(MQ=="e"||MQ=="n"){modo=MQ;document.documentElement.classList.add("cli");setTimeout(()=>{Object.keys(tg).forEach(j=>document.getElementById(j).classList.toggle("on",tg[j]==MQ))},0)}try{await load()}catch(e){msg.textContent="Não consegui carregar os cadastros agora.";return}
+(async()=>{const MQ=new URLSearchParams(location.search).get("m");const noPainel=(()=>{try{return window.top!==window}catch(e){return true}})();if((MQ=="e"||MQ=="n")&&!noPainel){modo=MQ;document.documentElement.classList.add("cli");setTimeout(()=>{Object.keys(tg).forEach(j=>document.getElementById(j).classList.toggle("on",tg[j]==MQ))},0)}try{await load()}catch(e){msg.textContent="Não consegui carregar os cadastros agora.";return}
  const n=slug(new URLSearchParams(location.search).get("n")||"");const b=n&&(BIZ.find(b=>b.s===n)||BIZ.find(b=>b.s.includes(n)));if(b)show(b);else{busca();if(new URLSearchParams(location.search).get("todas"))genAll()}})();
 </script></body></html>
