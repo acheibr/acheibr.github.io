@@ -930,6 +930,8 @@ if(!el){const c=document.getElementById("cupons");if(c)c.scrollIntoView({behavio
 el.scrollIntoView({behavior:"smooth",block:"center"});el.classList.remove("cupHi");void el.offsetWidth;el.classList.add("cupHi");setTimeout(()=>el.classList.remove("cupHi"),2600)};
 document.addEventListener("click",function(ev){const f=ev.target.closest&&ev.target.closest(".fita");if(!f)return;const c=f.closest(".card");const x=c&&window._N&&window._N[c.dataset.i];if(!x)return;ev.preventDefault();ev.stopPropagation();goCup((x.n||"").trim())},true);
 })();</script><style id="mob0412">
+.car>span:not(.lgS){background-size:contain!important;background-color:#F4EFEA!important}
+
 @media(min-width:600px){html body div#bizgrid>.biz.biz.biz.biz.biz.biz{grid-column:auto!important}html body div#bizgrid>.biz.prem+.biz.biz.biz.biz.biz:not(.prem):not(.emp){grid-column:1/span 1!important}}
 
 html body div#bizgrid>.biz{min-width:0!important;max-width:100%}
