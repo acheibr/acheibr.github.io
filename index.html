@@ -1049,5 +1049,6 @@ pm.style.setProperty("display","none","important")}
 c.classList.add("open");{const ph=c.querySelector(":scope>span:first-child"),shc=c.querySelector(".shC");if(ph&&shc&&shc.parentElement!==ph){ph.style.position="relative";ph.appendChild(shc);shc.classList.add("shF")}}
 [...c.querySelectorAll('a[href^="mailto:"],span,a')].filter(e=>/^mailto:/.test(e.getAttribute("href")||"")||(e.textContent.trim()==="E-mail"&&e.querySelector("svg"))).forEach(a=>{const p=a.parentElement;a.remove();if(p&&p.children.length===1)p.style.gridTemplateColumns="1fr"});
 })}
-new MutationObserver(()=>setTimeout(p2,0)).observe(document.documentElement,{childList:true,subtree:true});setInterval(p2,1500)})();</script>
+function pb(){document.querySelectorAll("#bizgrid .card:not(.prem):not([data-pb])").forEach(c=>{c.dataset.pb=1;const e=c.querySelector('span[style*="F1F3F8" i],span[style*="DCE5FB" i],span[style*="241, 243, 248"]');const b=e&&e.parentElement;if(b){b.classList.add("chB");[...b.children].forEach((k,i)=>{if(i>8)k.remove()})}})}
+new MutationObserver(()=>setTimeout(()=>{p2();pb()},0)).observe(document.documentElement,{childList:true,subtree:true});setInterval(()=>{p2();pb()},1500)})();</script>
 </body></html>
