@@ -108,11 +108,11 @@ async function carregar(){
  R.slice(1).forEach((r,ix)=>{const n=g(r,"n");if(!n)return;const row=ix+2;const k=nz(n);if(vistos[k])return;vistos[k]=1;
   const x={n,row,d:g(r,"d"),w:g(r,"w"),ig:g(r,"ig"),pl:g(r,"pl"),aprov:/aprovad/i.test(g(r,"st")),selo:g(r,"selo"),sp:g(r,"sp"),ed:g(r,"ed")};(window.TODOS=window.TODOS||[]).push(x);{const dg=x.w.replace(/\D/g,"");x.br=/^\s*\+?\s*55/.test(x.w)||(dg.startsWith("55")&&dg.length>=12);x.loc=(g(r,"loc")+" "+g(r,"end")).trim()}
   const fid=(g(r,"f").match(/(?:id=|\/d\/)([\w-]{20,})/)||[])[1]||(g(r,"f2").match(/(?:id=|\/d\/)([\w-]{20,})/)||[])[1];x.img=fid?"https://drive.google.com/thumbnail?id="+fid+"&sz=w200":"";x.big=fid?"https://drive.google.com/thumbnail?id="+fid+"&sz=w1000":"";x.aj=g(r,"aj");x.prem=/premium|achei\+|business|empresa/i.test(x.pl)||papo26(r,g(r,"cod"));x.papo=papo26(r,g(r,"cod"));x.biz=/business|empresa/i.test(x.pl);x.plan=x.biz?"👑 Business":x.papo?"⭐ Premium · 6 meses grátis (PAPO26)":x.prem?"⭐ Premium · 3 meses grátis":"✓ Básico";if(x.img&&x.aprov)AJL.push(x);
-  if(!x.aprov&&!/fora|recus|descart/i.test(g(r,"st"))&&!DESC[slug(n)])S.apr.push(x);
+  if(!x.aprov&&!g(r,"st")&&!DESC[slug(n)])S.apr.push(x);
   {const ds=data(x.selo)||data(r[0]);const rec=!!ds&&(hoje-ds)/864e5<=14;if(x.aprov&&!x.sp&&!PS[slug(n)]&&ds&&ds>=new Date(2026,10,28))S.sto.push(x);}
   if(!x.img){S.fot.push(x)}else if(x.aprov&&!EV["log|"+slug(n)])gal.push(x);
   if(/^sim/i.test(g(r,"logo"))||EV["log|"+slug(n)])S.log.push(x);
-  const tpn=nz(g(r,"tp")),pvv=g(r,"pv"),pct=(pvv.match(/(\d{1,2})/)||[])[1];const promo=/nao quero|nenhum/.test(tpn)?"":/frete/.test(tpn)?"Frete grátis":/grat|primeir/.test(tpn)?"1º atendimento grátis":/brinde/.test(tpn)?(/[a-zà-ú]{4}/i.test(pvv)?"🎁 "+pvv:"Brinde"):(/desconto|%/.test(tpn)&&pct)?pct+"% de desconto":(/bonus|euro|€/.test(tpn)&&pct)?"€"+pct+" de bônus":(pvv||g(r,"tp"));
+  const tpn=nz(g(r,"tp")),pvv=g(r,"pv"),pct=(pvv.match(/(\d{1,2})/)||[])[1];const promo=/nao quero|nenhum/.test(tpn)?"":/frete/.test(tpn)?"Frete grátis":/brinde/.test(tpn)?(/[a-zà-ú]{4}/i.test(pvv)?"🎁 "+pvv:"🎁 Brinde surpresa"):/grat|primeir/.test(tpn)?"1º atendimento grátis":(/desconto|%/.test(tpn)&&pct)?pct+"% de desconto":(/bonus|euro|€/.test(tpn)&&pct)?"€"+pct+" de bônus":(pvv||g(r,"tp"));
   if(x.aprov){const dt=promo?data(g(r,"ate2")||g(r,"ate1")):null;const bf=/black/i.test(g(r,"camp")+" "+g(r,"esp"));x.promo="";x.bf=false;x.dt=null;x.dias=null;
    if(promo&&(!dt||dt>=hoje)){x.promo=promo;x.bf=bf;x.dt=dt;x.dias=dt?Math.round((dt-hoje)/864e5):null;x.prem=/premium|achei\+|business|empresa/i.test(x.pl)||papo26(r,g(r,"cod"));const naCamp=true;if(naCamp&&x.prem&&hoje<=CAMP.ate){x.feito=!!PB[slug(n)+"|"+SEMBF()];S.bf.push(x)}}S.cup.push(x)}
  });
