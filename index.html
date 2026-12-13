@@ -1089,32 +1089,63 @@ run();addEventListener('load',run);let k=0,t=setInterval(()=>{run();if(++k>20)cl
 #mapHd h3{margin:0;font-family:Fraunces,Georgia,serif;font-weight:400;font-size:24px;color:#14213D;flex:1}
 #mapHd button{height:40px;padding:0 14px;border-radius:99px;border:1.5px solid #2246C6;background:#fff;color:#2246C6;font:inherit;font-weight:500;cursor:pointer}
 #mapHd #mapX{border:0;font-size:26px;color:#14213D;padding:0 8px}
-#mapM{flex:1}
+#mapM{flex:1}.mPin{position:relative;background-size:cover;background-position:center}.mPin.ft{font-size:0}
+.mPin .mB{position:absolute;right:-7px;top:-8px;font-size:13px;line-height:1;filter:drop-shadow(0 1px 1px rgba(0,0,0,.4))}
+.mPin .mC{position:absolute;left:-8px;bottom:-7px;font-size:11px;background:#FFD95E;border:1.5px solid #14213D;border-radius:6px;padding:0 2px;line-height:1.3}
+.mPin.on{border-color:#22B25F;animation:mOn 1.6s ease-out infinite}
+@keyframes mOn{0%{box-shadow:0 0 0 0 rgba(34,178,95,.7)}100%{box-shadow:0 0 0 14px rgba(34,178,95,0)}}
+#mapCup.on{background:#FFD95E;border-color:#FFD95E;color:#14213D}
+#mapCar{display:flex;gap:10px;overflow-x:auto;padding:10px 12px;border-top:1px solid #E1E5EE;scroll-snap-type:x mandatory;flex:none}
+.mCd{flex:0 0 250px;scroll-snap-align:start;display:flex;gap:10px;align-items:center;background:#fff;border:1.5px solid #E1E5EE;border-radius:14px;padding:8px;cursor:pointer;text-align:left;font:inherit}
+.mCd.sel{border-color:#2246C6;box-shadow:0 0 0 3px rgba(34,70,198,.15)}
+.mCd i{flex:none;width:54px;height:54px;border-radius:10px;background:#EEF2FD center/cover no-repeat;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:22px}
+.mCd b{display:block;font-family:Fraunces,Georgia,serif;font-weight:500;font-size:15px;color:#14213D;line-height:1.15;max-height:2.3em;overflow:hidden}
+.mCd small{display:block;font-size:12px;color:#4A5470;margin-top:2px}.mCd .st{font-size:11px;font-weight:700}
+#mapVazio{padding:14px;color:#4A5470;font-size:14px}
+@media(max-width:700px){.mCd{flex-basis:78vw}#mapHd h3{display:none}#mapQ{flex-basis:100%}}
+#mapQ{flex:1 1 260px;min-width:0;height:40px;border:1.5px solid #D9D2BE;border-radius:99px;padding:0 16px;font:inherit;font-size:15px;color:#14213D;outline:0}#mapQ:focus{border-color:#2246C6}#mapMsg{font-size:13px;color:#B3261E;width:100%;display:none}
 .mPin{width:30px;height:30px;border-radius:50%;background:#FFD95E;border:3px solid #2246C6;box-shadow:0 2px 6px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;font-size:15px}
-.mPin.bz{background:#14213D;border-color:#FFD95E}
+.mPin.bz{width:38px;height:38px;font-size:19px}
 .mEu{width:18px;height:18px;border-radius:50%;background:#2246C6;border:3px solid #fff;box-shadow:0 0 0 6px rgba(34,70,198,.25)}
 .mPop{font-family:Outfit,sans-serif;min-width:190px}.mPop b{display:block;font-family:Fraunces,Georgia,serif;font-weight:500;font-size:17px;color:#14213D;margin:2px 0}
 .mPop small{color:#2246C6;font-weight:600;letter-spacing:.04em;font-size:11px;text-transform:uppercase}.mPop .km{color:#4A5470;font-size:13px}
 .mPop .bts{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}.mPop .bts a{font-size:13px;padding:5px 10px;border-radius:99px;text-decoration:none;font-weight:600}
 @media(max-width:700px){#mapBt span{display:none}#mapOv{padding:0}#mapBx{border-radius:0;height:100%}#mapHd h3{font-size:20px}}
 </style>
-<div id="mapOv" role="dialog" aria-label="Mapa dos negócios"><div id="mapBx"><div id="mapHd"><h3>Negócios no mapa</h3><button id="mapPerto" type="button">📍 Perto de mim</button><button id="mapX" type="button" aria-label="Fechar">×</button></div><div id="mapM"></div></div></div>
+<div id="mapOv" role="dialog" aria-label="Mapa dos negócios"><div id="mapBx"><div id="mapHd"><h3>Negócios no mapa</h3><input id="mapQ" type="search" autocomplete="off" placeholder="Nome, serviço ou endereço…" aria-label="Buscar no mapa"><button id="mapCup" type="button">🎟 Só com cupom</button><button id="mapPerto" type="button">📍 Perto de mim</button><button id="mapX" type="button" aria-label="Fechar">×</button><div id="mapMsg"></div></div><div id="mapM"></div><div id="mapCar"></div></div></div>
 <script>(function(){
 let L0=null,map=null,eu=null,mk=[];
 const km=(a,b,c,d)=>{const R=6371,t=x=>x*Math.PI/180,dl=t(c-a),dg=t(d-b);const h=Math.sin(dl/2)**2+Math.cos(t(a))*Math.cos(t(c))*Math.sin(dg/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
 const fmt=d=>d<1?Math.round(d*1000)+" m":(d<10?d.toFixed(1).replace(".",","):Math.round(d))+" km";
 const esc=t=>String(t||"").replace(/[<>&"]/g,"");
 function carrega(cb){if(window.L)return cb();const l=document.createElement("link");l.rel="stylesheet";l.href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";document.head.appendChild(l);const s=document.createElement("script");s.src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";s.onload=cb;document.head.appendChild(s)}
-function lista(){return (window._N||[]).filter(x=>x.lat&&x.lng&&(x.ok||x.emp))}
+let QF="",SC=false;const nz=t=>String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+function lista(){const q=nz(QF).replace(/^@/,"");return (window._N||[]).filter(x=>x.lat&&x.lng&&(x.ok||x.emp)&&(!SC||x.pr)&&(!q||nz([x.n,x.a,x.s,x.l,x.ig,x.tv].join(" ")).includes(q)))}
 function pop(x){const d=eu?" · "+fmt(km(eu[0],eu[1],x.lat,x.lng))+" de você":"";const w=(x.w||"").replace(/\D/g,"");const u="https://www.google.com/maps/dir/?api=1&destination="+x.lat+","+x.lng;const v="?n="+(window.slugN?slugN(x.n):encodeURIComponent(x.n));
 return `<div class="mPop"><small>${esc(x.a)}</small><b>${esc(x.n)}</b><div class="km">${esc(x.l||"")}${d}</div><div class="bts">${w?`<a href="https://wa.me/${w}" target="_blank" rel="noopener" style="background:#22B25F;color:#fff">WhatsApp</a>`:""}<a href="${u}" target="_blank" rel="noopener" style="background:#EEF2FD;color:#2246C6">🧭 Como chegar</a><a href="${v}" style="background:#FFD95E;color:#14213D">Ver cartão</a></div></div>`}
 function desenha(){mk.forEach(m=>m.remove());mk=[];const xs=lista();const b=[];
-xs.forEach(x=>{const ic=L.divIcon({className:"",html:`<div class="mPin${x.emp?" bz":""}">${x.emp?"👑":"⭐"}</div>`,iconSize:[30,30],iconAnchor:[15,15]});const m=L.marker([x.lat,x.lng],{icon:ic,title:x.n}).addTo(map).bindPopup(()=>pop(x));mk.push(m);b.push([x.lat,x.lng])});
-if(eu)b.push(eu);if(b.length)map.fitBounds(b,{padding:[40,40],maxZoom:14});else map.setView([41.3874,2.1686],12)}
+const aberto=x=>{try{const r=window.hStat&&x.hor?hStat(x.hor):null;return r?!!r.on:null}catch(e){return null}};
+const img=x=>x.logoB||x.f||"";
+xs.forEach(x=>{const u=img(x),on=aberto(x)===true,sz=x.emp?44:36;const ic=L.divIcon({className:"",html:`<div class="mPin${x.emp?" bz":""}${u?" ft":""}${on?" on":""}" style="width:${sz}px;height:${sz}px;${u?`background-image:url('${u}')`:""}">${u?"":(x.emp?"👑":"⭐")}<span class="mB">${x.emp?"👑":"⭐"}</span>${x.pr?'<span class="mC">🎟</span>':""}</div>`,iconSize:[sz,sz],iconAnchor:[sz/2,sz/2]});const m=L.marker([x.lat,x.lng],{icon:ic,title:x.n}).addTo(map).bindPopup(()=>pop(x));m.on("click",()=>selCd(x.n));mk.push(m);b.push([x.lat,x.lng])});
+const car=document.getElementById("mapCar");const ord=xs.map(x=>[eu?km(eu[0],eu[1],x.lat,x.lng):0,x]).sort((a,c)=>eu?a[0]-c[0]:(c[1].emp?1:0)-(a[1].emp?1:0)||a[1].n.localeCompare(c[1].n));
+car.innerHTML=ord.length?ord.map(([d,x])=>{const o=aberto(x),u=img(x);return `<button type="button" class="mCd" data-n="${esc(x.n)}"><i style="${u?`background-image:url('${u}')`:""}">${u?"":(x.emp?"👑":"⭐")}</i><span><b>${esc(x.n)}</b><small>${esc(x.a)}${eu?" · "+fmt(d):""}</small><small class="st" style="color:${o?"#1A8F4C":"#B3261E"}">${o===null?"":(o?"● Aberto agora":"● "+(window.hAbre?hAbre(x.hor):"Fechado"))}${x.pr?' · <span style="color:#14213D">🎟 Cupom</span>':""}</small></span></button>`}).join(""):'<div id="mapVazio">Nenhum negócio aqui com esse filtro.</div>';
+car.querySelectorAll(".mCd").forEach(c=>c.onclick=()=>{const x=xs.find(k=>k.n===c.dataset.n);if(!x)return;map.setView([x.lat,x.lng],16);const m=mk.find(k=>k.options.title===x.n);if(m)m.openPopup();selCd(x.n,1)});
+if(arguments[0])return;if(eu)b.push(eu);if(b.length)map.fitBounds(b,{padding:[40,40],maxZoom:14});else map.setView([41.3874,2.1686],12)}
 function abre(){document.getElementById("mapOv").classList.add("on");document.body.style.overflow="hidden";carrega(()=>{if(!map){map=L.map("mapM").setView([41.3874,2.1686],12);L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(map)}setTimeout(()=>{map.invalidateSize();desenha()},60)})}
+function selCd(n,noScroll){document.querySelectorAll("#mapCar .mCd").forEach(c=>{const on=c.dataset.n===n;c.classList.toggle("sel",on);if(on&&!noScroll)c.scrollIntoView({behavior:"smooth",inline:"center",block:"nearest"})})}
+document.getElementById("mapCup").onclick=function(){SC=!SC;this.classList.toggle("on",SC);if(map)desenha()};
+setInterval(()=>{if(map&&document.getElementById("mapOv").classList.contains("on"))desenha(1)},60000);
+window.abreMapa=function(x){abre();const go=()=>{if(!map||!window.L)return setTimeout(go,150);setTimeout(()=>{map.setView([x.lat,x.lng],16);const m=mk.find(k=>k.options.title===x.n);if(m)m.openPopup()},150)};go()};
+function botCard(){const N=window._N;if(!N)return;document.querySelectorAll("#bizgrid .card:not([data-mp])").forEach(c=>{const x=N[c.dataset.i];c.dataset.mp=1;if(!x||!x.lat||!(x.ok||x.emp))return;const cc=[...c.querySelectorAll("a")].find(e=>/Como chegar/.test(e.textContent));const bt=document.createElement("a");bt.href="#";bt.className="mapCd";bt.textContent="🗺️ Ver no mapa";bt.onclick=e=>{e.preventDefault();e.stopPropagation();abreMapa(x)};if(cc){bt.style.cssText=cc.getAttribute("style")||"";cc.insertAdjacentElement("afterend",bt)}else{bt.style.cssText="display:flex;justify-content:center;margin-top:8px;padding:10px;border-radius:12px;border:1.5px solid #2246C6;color:#2246C6;font-weight:600;text-decoration:none";(c.querySelector(".cupA")||c.lastElementChild).insertAdjacentElement("beforebegin",bt)}})}
+setInterval(botCard,1500);
 function fecha(){document.getElementById("mapOv").classList.remove("on");document.body.style.overflow=""}
 document.getElementById("mapX").onclick=fecha;document.getElementById("mapOv").addEventListener("click",e=>{if(e.target.id==="mapOv")fecha()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")fecha()});
+(function(){const q=document.getElementById("mapQ"),ms=document.getElementById("mapMsg");let tm;const msg=t=>{ms.textContent=t;ms.style.display=t?"block":"none"};
+q.addEventListener("input",()=>{clearTimeout(tm);tm=setTimeout(()=>{QF=q.value.trim();msg("");if(map)desenha()},250)});
+q.addEventListener("keydown",async e=>{if(e.key!=="Enter")return;e.preventDefault();const v=q.value.trim();if(!v||!map)return;QF=v;if(lista().length){msg("");desenha();return}
+QF="";try{const r=await fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=es&accept-language=es&q="+encodeURIComponent(v));const j=await r.json();if(!j.length){msg("Não encontramos esse nome nem esse endereço. Tente escrever de outro jeito.");desenha();return}
+msg("");eu=[+j[0].lat,+j[0].lon];if(window._euMk)_euMk.remove();window._euMk=L.marker(eu,{icon:L.divIcon({className:"",html:'<div class="mEu"></div>',iconSize:[18,18],iconAnchor:[9,9]}),title:v}).addTo(map);desenha();map.setView(eu,14)}catch(err){msg("Não foi possível buscar agora. Tente de novo.")}})})();
 document.getElementById("mapPerto").onclick=()=>{if(!navigator.geolocation)return alert("Seu navegador não permite localização.");navigator.geolocation.getCurrentPosition(p=>{eu=[p.coords.latitude,p.coords.longitude];if(window._euMk)_euMk.remove();window._euMk=L.marker(eu,{icon:L.divIcon({className:"",html:'<div class="mEu"></div>',iconSize:[18,18],iconAnchor:[9,9]}),title:"Você"}).addTo(map);desenha();const xs=lista().map(x=>[km(eu[0],eu[1],x.lat,x.lng),x]).sort((a,b)=>a[0]-b[0]);if(xs[0]){map.setView(eu,13);mk.forEach(m=>{})}},()=>{},{enableHighAccuracy:true,timeout:10000})};
 function poeBt(){const bx=document.getElementById("buscaTop");if(!bx||document.getElementById("mapBt"))return;const b=document.createElement("button");b.id="mapBt";b.type="button";b.innerHTML='🗺️<span>Ver no mapa</span>';b.onclick=abre;bx.appendChild(b)}
 poeBt();new MutationObserver(poeBt).observe(document.body,{childList:true,subtree:true});
