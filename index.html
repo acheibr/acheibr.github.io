@@ -2138,7 +2138,8 @@ html body #mapBx,html body #mapCats,html body #mapHd{background:#2246C6!importan
 #mapCats button{height:40px;font-size:15px;padding:0 14px 0 5px}#mapCats button>i{width:30px;height:30px}
 @media(max-width:700px){#mapCats{max-height:138px;overflow-y:auto}#mapCats button{height:38px;font-size:14px}}
 .mCd.tk{flex-basis:330px;padding:0;overflow:hidden;gap:0;border:0}.mCd.tk>i{margin:8px}.mCd.tk>span:not(.mTk){flex:1;min-width:0;padding:8px 8px 8px 0}
-.mCd .tkT{color:#14213D!important;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mCd .tkT{color:#14213D!important;font-weight:600;white-space:normal;overflow:hidden;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.25}
+.mCd.tk{min-width:0!important;width:360px;max-width:86vw;flex:0 0 auto!important}.mCd.tk b{white-space:normal}
 .mTk{flex:none;width:92px;align-self:stretch;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;background:#2246C6;border-left:2px dashed #fff;color:#fff;position:relative}
 .mTk b{font:400 24px/1 Fraunces,Georgia,serif;color:#fff!important;max-height:none!important}.mTk em{font:800 8.5px Inter,Arial,sans-serif;font-style:normal;background:#FFD95E;color:#14213D;border-radius:5px;padding:3px 5px;max-width:84px;overflow:hidden;white-space:nowrap}
 .mTk::before,.mTk::after{content:"";position:absolute;left:-9px;width:16px;height:16px;border-radius:50%;background:#1D3BA8}.mTk::before{top:-8px}.mTk::after{bottom:-8px}
@@ -2169,7 +2170,7 @@ html body #vitAg .stg .ctl{bottom:12px!important}
 @media(max-width:700px){#mapCats{display:grid!important;grid-template-columns:1fr 1fr;gap:6px!important;max-height:132px}#mapCats button{width:100%;min-width:0;height:auto!important;min-height:38px;font-size:12px!important;line-height:1.15;white-space:normal!important;text-align:left;padding:3px 8px 3px 3px!important}#mapCats button>i{width:26px!important;height:26px!important;flex:none}#mapCats{max-height:170px}}
 /* cupons do mapa: recorte igual ao do site */
 .mCd.tk{overflow:visible!important;position:relative;background:transparent!important;border:0!important;filter:drop-shadow(0 3px 6px rgba(0,0,0,.25))}
-.mCd.tk>i,.mCd.tk>span:not(.mTk){background:transparent}
+.mCd.tk>span:not(.mTk){background-color:transparent}
 .mCd.tk::before{content:"";position:absolute;inset:0 92px 0 0;background:#fff;border-radius:14px 0 0 14px;z-index:-1;-webkit-mask:radial-gradient(circle 9px at 100% 0,#0000 97%,#000) top/100% 51% no-repeat,radial-gradient(circle 9px at 100% 100%,#0000 97%,#000) bottom/100% 51% no-repeat;mask:radial-gradient(circle 9px at 100% 0,#0000 97%,#000) top/100% 51% no-repeat,radial-gradient(circle 9px at 100% 100%,#0000 97%,#000) bottom/100% 51% no-repeat}
 .mTk{border-radius:0 14px 14px 0;-webkit-mask:radial-gradient(circle 9px at 0 0,#0000 97%,#000) top/100% 51% no-repeat,radial-gradient(circle 9px at 0 100%,#0000 97%,#000) bottom/100% 51% no-repeat;mask:radial-gradient(circle 9px at 0 0,#0000 97%,#000) top/100% 51% no-repeat,radial-gradient(circle 9px at 0 100%,#0000 97%,#000) bottom/100% 51% no-repeat}
 .mTk::before,.mTk::after{display:none!important}
@@ -2193,6 +2194,8 @@ html body #vitAg .stg .ctl{bottom:12px!important}
 #vitAnun .fcB .bt{animation:agBate 2.2s ease-in-out infinite}
 #fAt{height:38px;padding:0 14px;border-radius:99px;border:1.5px solid #D8D2BC;background:#fff;color:#14213D;font:600 14px Outfit,system-ui,sans-serif;cursor:pointer;-webkit-appearance:none;appearance:none}
 #fAt.on{background:#14213D;border-color:#14213D;color:#FFD95E}
+.mCd{min-height:88px}.mCd i{width:64px!important;height:64px!important}.mCd.tk{min-height:92px}
+@media(min-width:701px){html body #mapHd h3{flex:none!important;margin-right:14px!important}html body #mapHd #mapQ{flex:0 1 440px!important;width:auto!important;min-width:220px}html body #mapHd #mapX{margin-left:auto!important}}
 #fPapoG{display:block;margin:-6px 0 14px;font:600 14px Outfit,system-ui,sans-serif;color:#7A4E2D}#fPapoG a{color:#2246C6;text-decoration:underline;text-underline-offset:3px}
 </style>
 </body></html>
