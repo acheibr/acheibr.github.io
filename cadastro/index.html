@@ -14,7 +14,8 @@ h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:300;margin:0;line-height
 :focus-visible{outline:3px solid #8FA6F5;outline-offset:2px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .w{width:min(1240px,100% - 40px);margin:auto}
-</style></head><body>
+</style><style>/* 22/12/2026 · Básico verde com luzinha */.pl .op:not(.pr)>span{border-color:#22B25F;background:#fff}.pl .op:not(.pr) input:checked+span{box-shadow:0 0 0 4px rgba(34,178,95,.35)}.pl .ck{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#22B25F;color:#fff!important;font:700 17px/1 Arial,sans-serif;vertical-align:4px;margin-right:4px;animation:luzV 2s ease-in-out infinite}@keyframes luzV{0%,100%{box-shadow:0 0 0 0 rgba(34,178,95,.55)}50%{box-shadow:0 0 0 7px rgba(34,178,95,0)}}@media(prefers-reduced-motion:reduce){.pl .ck{animation:none}}</style>
+</head><body>
 <style>
 .top{background:var(--az);color:#fff;padding:26px 0 118px;position:relative;overflow:hidden}
 .top .w{display:flex;align-items:center;justify-content:space-between;gap:26px 60px;flex-wrap:wrap}.top img{width:190px;height:auto;display:block}.top h1{font-size:clamp(36px,5vw,62px);max-width:14ch}.top p{margin-top:14px;font-size:19px;color:#DDE5FF;max-width:44ch}.av{font-size:15px;background:rgba(255,255,255,.14);border-radius:30px;padding:8px 16px}
@@ -169,4 +170,5 @@ $("mi").onclick=ev=>{const b=ev.target.closest("[data-x]");if(b){URL.revokeObjec
 $("ca").onclick=ev=>{const b=ev.target.closest("[data-s]");if(b){fi+=+b.dataset.s;card()}};
 $("ver").onclick=()=>{const a=$("la").classList.toggle("ab");$("ver").textContent=a?"Voltar ao cadastro":"Ver meu cartão";$("ver").setAttribute("aria-expanded",a)};
 ir(0);sync();setInterval(()=>{if(!document.hidden)card()},60000)
-}</script></body></html>
+}</script><script>/* 22/12/2026 · vindo de "Quero ser Premium": Premium já marcado */(function(){if(/[?&]plano=premium\b/i.test(location.search)){var r=document.querySelector('[name=pl][value="p"]');if(r&&!r.checked){r.checked=true;r.dispatchEvent(new Event("change",{bubbles:true}))}}})();</script>
+</body></html>
