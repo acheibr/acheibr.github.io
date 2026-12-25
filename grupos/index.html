@@ -65,7 +65,7 @@ textarea{min-height:96px;resize:vertical}
 <label>Tipo do grupo <em>(escolha um)</em></label>
 <div class="chips" id="tipo"><button type="button" data-v="Esporte">⚽ Esporte</button><button type="button" data-v="Mães e famílias">👶 Mães e famílias</button><button type="button" data-v="Música e dança">🎶 Música e dança</button><button type="button" data-v="Idiomas e estudos">🗣 Idiomas e estudos</button><button type="button" data-v="Fé e espiritualidade">🙏 Fé e espiritualidade</button><button type="button" data-v="Amizade e encontros">💛 Amizade e encontros</button><button type="button" data-v="Outro" id="tipoO">✏️ Outro</button></div>
 <div id="tipoOB" class="addB" style="display:none"><label for="tipoOT">Que tipo de grupo é? <em>(curto)</em></label><div class="addL"><input id="tipoOT" maxlength="30" placeholder="Ex.: Mulheres brasileiras, moradia, pets…"><button type="button" class="addBt" data-g="tipo">Adicionar</button></div></div>
-<label for="desc">Objetivo do grupo <em>(uma frase, até 80 letras · aparece no cartão)</em></label><input id="desc" maxlength="80" placeholder="Ex.: Amizade e apoio entre brasileiros em Barcelona">
+<label for="desc">Pequena descrição do grupo <em>(o que ele faz, até 80 letras · aparece no cartão)</em></label><input id="desc" maxlength="80" placeholder="Ex.: Amizade e apoio entre brasileiros em Barcelona">
 <label>Atividades <em>(opcional · marque quantas quiser)</em></label>
 <div class="chips" id="ativ"><button type="button" data-v="Encontros">💛 Encontros</button><button type="button" data-v="Eventos">📅 Eventos</button><button type="button" data-v="Café">☕ Café</button><button type="button" data-v="Piquenique">🧺 Piquenique</button><button type="button" data-v="Passeios">🥾 Passeios</button><button type="button" data-v="Praia">🏖 Praia</button><button type="button" data-v="Jogos">🎲 Jogos</button><button type="button" data-v="Outro" id="ativO">✏️ Outro</button></div>
 <div id="ativOB" class="addB" style="display:none"><label for="ativOT">Outras atividades <em>(escreva separando por vírgula e clique em Adicionar)</em></label><div class="addL"><input id="ativOT" maxlength="250" placeholder="Ex.: Leitura, encontros, culinária…"><button type="button" class="addBt" data-g="ativ">Adicionar</button></div></div>
@@ -141,7 +141,7 @@ document.getElementById('f').addEventListener('submit',function(e){e.preventDefa
  if(!t)return erro('Escolha o tipo do grupo.');
  if(t==='Outro'){if(!v('tipoOT'))return erro('Escreva que tipo de grupo é.')}
  if(document.getElementById('pubO').classList.contains('on')&&!v('pubOT'))return erro('Escreva quem pode participar.');
- if(!d.desc)return erro('Escreva o objetivo do grupo em uma frase.');
+ if(!d.desc)return erro('Escreva uma pequena descrição do grupo.');
  if(!/^https:\/\/chat\.whatsapp\.com\/[A-Za-z0-9]+/.test(d.wa))return erro('Cole o link de convite do grupo (começa com https://chat.whatsapp.com/).');
  if(!d.admin||!d.whats)return erro('Escreva seu nome e seu WhatsApp.');
  if(d.whats.replace(/\D/g,'').length<9)return erro('Confira o seu WhatsApp: escreva o número completo.');
@@ -149,7 +149,7 @@ document.getElementById('f').addEventListener('submit',function(e){e.preventDefa
  if(!document.getElementById('c1').checked)return erro('Marque que você é admin e responsável pelo grupo.');
  if(!document.getElementById('c2').checked)return erro('Marque que entendeu o aviso dos eventos gratuitos.');
  d.tipoG=t==='Outro'?v('tipoOT'):t;
- var L=[['Nome do grupo',d.nome],['Tipo',d.tipoG],['Objetivo',d.desc],['Atividades',sel('ativ').join(', ')],['Quem pode participar',d.publico.join(', ')],['Nacionalidade',d.nac],['Logo',LOGO?'Imagem escolhida':'Iniciais do grupo'],['Link do WhatsApp',d.wa],['Responsável',d.admin],['Seu WhatsApp',d.whats],['Seu e-mail',d.email],['Seu Instagram',d.ig],['Instagram e Facebook',document.getElementById('c3').checked?'Autorizo divulgar':'Não autorizo'],['Observações',v('obs')]];
+ var L=[['Nome do grupo',d.nome],['Tipo',d.tipoG],['Descrição',d.desc],['Atividades',sel('ativ').join(', ')],['Quem pode participar',d.publico.join(', ')],['Nacionalidade',d.nac],['Logo',LOGO?'Imagem escolhida':'Iniciais do grupo'],['Link do WhatsApp',d.wa],['Responsável',d.admin],['Seu WhatsApp',d.whats],['Seu e-mail',d.email],['Seu Instagram',d.ig],['Instagram e Facebook',document.getElementById('c3').checked?'Autorizo divulgar':'Não autorizo'],['Observações',v('obs')]];
  var dl=document.getElementById('revL');dl.textContent='';L.forEach(function(x){if(!x[1])return;var w=document.createElement('div'),a=document.createElement('dt'),b=document.createElement('dd');a.textContent=x[0];b.textContent=x[1];w.appendChild(a);w.appendChild(b);dl.appendChild(w)});
  if(ALT){d.alterar=1;d.t=ALT}
  DADOS=d;document.getElementById('f').style.display='none';document.getElementById('rev').style.display='block';window.scrollTo(0,0)});
