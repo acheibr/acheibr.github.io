@@ -931,7 +931,7 @@ html body #agcg .band .tt span{margin-left:0!important}
 /* achei!BR · Grupos e comunidades + Agenda da comunidade (25/12/2026) */
 var EX="https://script.google.com/macros/s/AKfycbx8bNujQXSWSslgR_FPnI5qdbpku1kbP26klg7be6qgNuZJYj2GjX48iAf1ZCCdbPElBw/exec";
 var CAD="https://acheibr.es/grupos/";
-var COR={"Esporte":"#0B8A3E","Mães e famílias":"#C2407A","Empreendedorismo e trabalho":"#2246C6","Música e dança":"#7A4FC9","Idiomas e estudos":"#C8641E","Fé e espiritualidade":"#C9962E","Amizade e encontros":"#1AA39A"};
+var COR={"Esporte":"#0B8A3E","Mães e famílias":"#C2407A","Empreendedorismo e trabalho":"#2246C6","Música e dança":"#7A4FC9","Idiomas e estudos":"#E8862E","Fé e espiritualidade":"#FFFDF7","Amizade e encontros":"#F2C230"};
 var TIPOS=[["jogos","⚽","Jogos"],["treinos","🏃","Treinos"],["encontros","☕","Encontros e amizade"],["networking","💼","Networking"],["festas","🎉","Festas brasileiras"],["samba","🥁","Rodas de samba"],["idiomas","🗣","Idiomas"],["fe","🙏","Fé"],["outros","✨","Outros"]];
 var ICK=[[/v[oô]lei/i,"🏐"],[/futebol|futsal|f[uú]tbol/i,"⚽"],[/corrida|running|caminhada|trilha/i,"🏃"],[/samba|pagode|batucada|percuss/i,"🥁"],[/forr[oó]|dan[cç]a|zouk|baile/i,"💃"],[/yoga|medita/i,"🧘"],[/caf[eé]|brunch|lanche/i,"☕"],[/livro|leitura/i,"📚"],[/networking|empreend|neg[oó]cio/i,"💼"],[/festa|confra|happy/i,"🎉"],[/idioma|ingl[eê]s|espanhol|catal[aã]o|conversa/i,"🗣"],[/missa|culto|ora[cç][aã]o|igreja/i,"🙏"],[/m[aã]es|crian[cç]a|fam[ií]lia/i,"👶"],[/capoeira/i,"🤸"],[/praia/i,"🏖"]];
 var MES=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"],MC=["JAN","FEV","MAR","ABR","MAI","JUN","JUL","AGO","SET","OUT","NOV","DEZ"],DS=["DOM","SEG","TER","QUA","QUI","SEX","SÁB"],DL=["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
@@ -972,7 +972,7 @@ function dias(){var w=$("agDs");if(!w)return;var cnt={};ocsF().forEach(function(
  w.onclick=function(e){var b=e.target.closest("button");if(!b)return;if(b.dataset.m){abreCal();return}diaSel=diaSel===b.dataset.d?null:b.dataset.d;dias();lista()}}
 function tick(o,i){var ev=o.ev,g=grupo(ev.gid),d=o.d,hr=ev.hora?String(ev.hora).replace(/:00$/,"h").replace(":","h"):"";
  var quando=ev.rep?("Toda "+DL[d.getDay()]).replace("Toda sábado","Todo sábado").replace("Toda domingo","Todo domingo"):(DL[d.getDay()][0].toUpperCase()+DL[d.getDay()].slice(1));if(ev.rep==="quinzenal")quando="A cada 15 dias";if(ev.rep==="mensal")quando="Todo mês";
- var c=COR[g.tipo]||"#14213D";
+ var c=COR[g.tipo]||"#14213D";c={"#FFFDF7":"#8A6D3B","#F2C230":"#A67C00","#E8862E":"#B85F10"}[c]||c;
  return '<div class="tk" data-id="'+E(ev.id)+'" style="--c:'+c+'"><div class="tb"><div class="hd"><span class="lgE">'+ico(ev)+'</span><div><h3>'+E(ev.titulo)+'</h3><div class="sub">'+E(g.nome||ev.grupo||"")+'</div></div></div>'
  +'<div class="mt">'+svg("Clk")+'<b>'+E(quando+(hr?", "+hr:""))+'</b></div>'
  +((ev.lugar||ev.cidade)?'<div class="mt" style="margin-top:2px">'+svg("Pin")+E(ev.lugar||ev.cidade)+'</div>':'')
