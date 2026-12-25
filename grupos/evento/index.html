@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Enviar evento · achei!BR</title><meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&amp;family=Outfit:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#EFE2C8;font-family:Outfit,system-ui,sans-serif;color:#14213D}
+.top{background:#14213D;color:#fff;padding:18px 24px;display:flex;align-items:center;gap:12px}
+.top b{font:500 22px Fraunces,Georgia,serif}.top b i{color:#FFD95E}.top a{margin-left:auto;color:#DCE5FB;font-size:14px;text-decoration:none}
+.wr{max-width:760px;margin:0 auto;padding:28px 18px 60px}
+h1{font:400 44px/1.05 Fraunces,Georgia,serif;margin:0;color:#14213D;text-shadow:0 1px 0 #fff,0 2px 0 #fff,0 3px 0 #D9C59A}
+.sub{display:inline-block;background:#14213D;color:#FFD95E;font:400 italic 20px Fraunces,Georgia,serif;border-radius:12px;padding:6px 14px 8px;margin:12px 0 0 1.2em;box-shadow:0 4px 0 rgba(0,0,0,.2)}
+.intro{font-size:16px;line-height:1.5;margin:18px 0 6px;color:#3C4763}
+.passos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 22px}
+.passos div{background:#14213D;color:#fff;border-radius:14px;padding:12px;font-size:14px;line-height:1.35;box-shadow:0 4px 0 #0A1226}.passos b{display:block;color:#FFD95E;font:500 22px Fraunces,Georgia,serif}
+.card{background:#FBF6EC;border-radius:20px;padding:22px 22px 8px;box-shadow:0 4px 0 #D9C59A,0 10px 24px rgba(20,33,61,.08);margin-bottom:18px}
+.card h2{font:500 22px Fraunces,Georgia,serif;margin:0 0 4px;display:flex;align-items:center;gap:10px}.card h2 span{width:30px;height:30px;border-radius:50%;background:#14213D;color:#FFD95E;display:grid;place-items:center;font:700 14px Outfit}
+.card .ds{font-size:13.5px;color:#6B5A3A;margin:0 0 12px}
+label{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}label em{font-style:normal;font-weight:400;color:#6B5A3A;font-size:13px}
+input,textarea,select{width:100%;border:1.5px solid #D9C59A;background:#fff;border-radius:12px;padding:12px 14px;font:inherit;font-size:15.5px;color:#14213D}
+textarea{min-height:96px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{display:inline-flex;align-items:center;gap:7px;border:1.5px solid #D9C59A;background:#fff;border-radius:99px;padding:8px 14px;font-weight:600;font-size:14px}
+.chips button i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.chips button.on{background:#14213D;color:#fff;border-color:#14213D}
+.up{display:flex;gap:14px;align-items:center;border:2px dashed #D9C59A;border-radius:14px;padding:12px;background:#fff}.up .pv{width:64px;height:64px;border-radius:50%;background:#F6EFE1;display:grid;place-items:center;font:500 22px Fraunces,Georgia,serif;box-shadow:0 0 0 2px #14213D}.up small{display:block;color:#6B5A3A;font-size:13px;margin-top:2px}
+.btn{display:inline-block;background:#14213D;color:#fff;border-radius:99px;padding:9px 16px;font-weight:700;font-size:14px}
+.priv{display:flex;gap:10px;align-items:flex-start;background:#14213D;color:#DCE5FB;border-radius:14px;padding:12px 14px;font-size:13.5px;line-height:1.4;margin:12px 0}.priv b{color:#FFD95E}
+.ck{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;line-height:1.4;margin:12px 0}.ck i{flex:none;width:22px;height:22px;border-radius:6px;background:#14213D;color:#FFD95E;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:14px;margin-top:1px}
+.send{display:block;width:100%;border:0;border-radius:16px;background:#14213D;color:#fff;font:700 18px Outfit;padding:16px;box-shadow:0 5px 0 #0A1226;margin-top:6px}
+.nota{font-size:13px;color:#6B5A3A;text-align:center;margin:10px 0 0}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){h1{font-size:34px}.sub{font-size:17px;margin-left:.8em}.passos{grid-template-columns:1fr}.row2{grid-template-columns:1fr}.card{padding:18px 16px 6px}}
+
+.chips button{cursor:pointer;font-family:inherit;color:#14213D}
+.chips button.on i{box-shadow:0 0 0 2px #fff}
+.up{cursor:pointer}.up .pv{background-size:cover;background-position:center;overflow:hidden}
+.ck{cursor:pointer}.ck input{position:absolute;opacity:0;width:1px;height:1px}.ck i{background:#fff;border:2px solid #14213D;color:transparent}.ck input:checked+i{background:#14213D;color:#FFD95E}
+.send{cursor:pointer}.send:disabled{opacity:.6}
+.err{color:#B3261E;font-size:14px;font-weight:600;text-align:center;margin:10px 0 0;min-height:1em}
+.uma{display:inline-block;background:#FFD95E;color:#14213D;border-radius:99px;padding:3px 12px;font-size:12.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin:0 0 6px}
+.ok{display:none;text-align:center;background:#FBF6EC;border-radius:20px;padding:34px 22px;box-shadow:0 4px 0 #D9C59A}.ok h2{font:400 32px Fraunces,Georgia,serif;margin:0 0 10px}.ok p{font-size:16px;line-height:1.5;color:#3C4763;margin:0 0 18px}
+.ok a{display:inline-block;background:#14213D;color:#fff;border-radius:99px;padding:12px 22px;font-weight:700;text-decoration:none}
+.hp{position:absolute;left:-9999px}
+.dias{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.mini{font-size:13px;color:#6B5A3A;margin:6px 0 0}
+.lk{display:flex;align-items:center;gap:8px;font-size:14px;margin-top:8px}.lk input{width:auto}
+</style></head><body>
+<div class="top"><a href="https://acheibr.es/" style="margin:0;line-height:0"><img src="/logo-natal.webp" alt="achei!BR Barcelona" width="760" height="403" style="height:52px;width:auto"></a><a href="https://acheibr.es/#grupos">← Voltar ao site</a></div>
+<div class="wr">
+
+<div id="carr" class="ok" style="display:block"><p>Carregando…</p></div>
+<div id="inv" class="ok"><h2>Link não ativo</h2><p>Este link para enviar eventos não está ativo.<br>Fale com a equipe do achei!BR.</p><a href="https://acheibr.es/">Voltar ao achei!BR</a></div>
+<form id="f" novalidate style="display:none">
+<h1>Enviar evento</h1>
+<span class="sub" id="gn">Agenda da comunidade · grátis</span>
+<p class="intro">O evento aparece na <b>Agenda da comunidade</b> do achei!BR depois que a equipe aprovar. <b>Só eventos gratuitos.</b></p>
+<div class="card"><h2><span>1</span>O evento</h2>
+<label for="tit">Título do evento <em>(curto)</em></label><input id="tit" maxlength="60" placeholder="Ex.: Vôlei na praia · todos os níveis">
+<label>Tipo do evento</label><div class="chips" id="tipo"><button type="button" data-v="jogos">⚽ Jogo</button><button type="button" data-v="treinos">🏃 Treino</button><button type="button" data-v="encontros">☕ Encontro e amizade</button><button type="button" data-v="networking">💼 Networking</button><button type="button" data-v="festas">🎉 Festa brasileira</button><button type="button" data-v="samba">🥁 Roda de samba</button><button type="button" data-v="idiomas">🗣 Idiomas</button><button type="button" data-v="fe">🙏 Fé</button><button type="button" data-v="outros">✨ Outro</button></div>
+<div id="outroB" style="display:none"><label for="outro">Qual?</label><input id="outro" maxlength="40"></div>
+<div class="row2"><div><label for="data">Data</label><input id="data" type="date"></div><div><label for="hora">Hora</label><input id="hora" type="time"></div></div>
+<label for="rep">Repete?</label><select id="rep"><option value="">Uma vez só</option><option value="semanal">Toda semana</option><option value="quinzenal">A cada 15 dias</option><option value="mensal">Todo mês</option></select>
+<div id="repB" style="display:none">
+<div id="diasB"><label>Em quais dias da semana?</label><div class="chips dias" id="dias"><button type="button" data-v="0">Dom</button><button type="button" data-v="1">Seg</button><button type="button" data-v="2">Ter</button><button type="button" data-v="3">Qua</button><button type="button" data-v="4">Qui</button><button type="button" data-v="5">Sex</button><button type="button" data-v="6">Sáb</button></div></div>
+<label for="ate">Aparece no site até <em>(no máximo 3 meses)</em></label><input id="ate" type="date"></div>
+</div>
+<div class="card"><h2><span>2</span>Onde</h2>
+<label for="lugar">Nome do lugar</label><input id="lugar" maxlength="70" placeholder="Ex.: Platja de la Mar Bella">
+<label for="end">Endereço <em>(opcional)</em></label><input id="end" maxlength="110" placeholder="Rua e número">
+<label class="lk" style="font-weight:400"><input type="checkbox" id="semEnd"> Não tem endereço (praia, parque…)</label>
+<label for="ref">Ponto de referência</label><input id="ref" maxlength="110" placeholder="Ex.: começo da praia, perto do chiringuito">
+<div class="row2"><div><label for="cp">Código postal</label><input id="cp" inputmode="numeric" maxlength="5" placeholder="08005"></div><div><label for="cid">Cidade</label><input id="cid" maxlength="50" value="Barcelona"></div></div>
+</div>
+<div class="card"><h2><span>3</span>Quem pode ir</h2>
+<div class="row2"><div><label for="pes">Quantas pessoas <em>(opcional)</em></label><input id="pes" inputmode="numeric" maxlength="4" placeholder="Ex.: 20"></div><div><label for="acomp">Pode levar acompanhante?</label><select id="acomp"><option>Sim</option><option>Não</option></select></div></div>
+<label>Quem pode participar?</label><div class="chips" id="pub"><button type="button" data-v="Aberto a todos" class=on>Aberto a todos</button><button type="button" data-v="Só mulheres 💛">Só mulheres 💛</button><button type="button" data-v="Só homens">Só homens</button><button type="button" data-v="LGBTQIA+ 🏳️‍🌈">LGBTQIA+ 🏳️‍🌈</button><button type="button" data-v="Famílias com crianças">Famílias com crianças</button><button type="button" data-v="Mais de 40">Mais de 40</button></div>
+<label for="nac">Nacionalidade</label><select id="nac"><option>Todas as nacionalidades</option><option>Só brasileiros</option></select>
+<label for="link">Link para saber mais <em>(opcional)</em></label><input id="link" inputmode="url" placeholder="https://…">
+<label for="obs">Observações <em>(opcional)</em></label><textarea id="obs" maxlength="500" placeholder="Ex.: traga sua garrafa de água; iniciantes são bem-vindos"></textarea>
+<input class="hp" id="hp" tabindex="-1" autocomplete="off">
+<label class="ck" style="font-weight:400"><input type="checkbox" id="c1"><i>✓</i><span>Declaro que o evento é <b>gratuito</b>, sem ingresso nem consumo obrigatório, e que ninguém lucra com ele.</span></label>
+<button class="send" id="bt" data-t="Enviar para aprovação">Enviar para aprovação</button>
+<p class="err" id="err"></p>
+<p class="nota">Respondemos em até 48 horas.</p>
+</div>
+</form>
+<div class="ok" id="ok"><h2>Evento enviado! 🎉</h2><p>A equipe do achei!BR vai conferir e, depois de aprovado, ele aparece na Agenda da comunidade.</p><a id="mais" href="#">Enviar outro evento</a></div>
+</div>
+<script>
+var EX="https://script.google.com/macros/s/AKfycbx8bNujQXSWSslgR_FPnI5qdbpku1kbP26klg7be6qgNuZJYj2GjX48iAf1ZCCdbPElBw/exec";
+function chips(id,multi){var b=document.getElementById(id);b.addEventListener('click',function(e){var t=e.target.closest('button');if(!t)return;if(!multi){[].forEach.call(b.children,function(x){x.classList.remove('on')});t.classList.add('on')}else{t.classList.toggle('on')}if(b.onmudou)b.onmudou()});}
+function sel(id){return [].map.call(document.querySelectorAll('#'+id+' button.on'),function(x){return x.dataset.v})}
+function v(id){var e=document.getElementById(id);return e?e.value.trim():''}
+function erro(t){var e=document.getElementById('err');e.textContent=t;if(t)e.scrollIntoView({block:'center',behavior:'smooth'})}
+function envia(d,btn,ok){btn.disabled=true;btn.textContent='Enviando…';
+ fetch(EX,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)}).then(function(r){return r.json()}).then(function(j){
+  if(j.ok){ok()}else{btn.disabled=false;btn.textContent=btn.dataset.t;erro(j.erro==='link'?'Este link não está ativo. Fale com a equipe do achei!BR.':j.erro==='gratis'?'A agenda é só para eventos gratuitos.':j.erro==='limite'?'Muitos envios agora. Tente de novo daqui a pouco.':'Confira os campos e tente de novo.')}
+ }).catch(function(){btn.disabled=false;btn.textContent=btn.dataset.t;erro('Não conseguimos enviar. Confira sua internet e tente de novo.')})}
+
+
+var TK=(new URLSearchParams(location.search).get('t')||'').toLowerCase();
+function show(id){['carr','inv','f','ok'].forEach(function(x){document.getElementById(x).style.display=x===id?'block':'none'})}
+function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+var hoje=new Date(),max=new Date();max.setMonth(max.getMonth()+3);
+['data','ate'].forEach(function(i){var e=document.getElementById(i);e.min=iso(hoje);e.max=iso(max)});
+if(!/^[a-f0-9]{16}$/.test(TK))show('inv');else fetch(EX,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({acao:'cadastro',tipo:'evento',t:TK,consulta:1})}).then(function(r){return r.json()}).then(function(j){if(j.ok){document.getElementById('gn').textContent=j.grupo+' · grátis';show('f')}else show('inv')}).catch(function(){show('f')});
+chips('tipo',false);chips('pub',true);chips('dias',true);
+document.getElementById('tipo').onmudou=function(){document.getElementById('outroB').style.display=sel('tipo')[0]==='outros'?'block':'none'};
+document.getElementById('rep').addEventListener('change',function(){document.getElementById('repB').style.display=this.value?'block':'none';document.getElementById('diasB').style.display=this.value==='semanal'?'block':'none'});
+document.getElementById('semEnd').addEventListener('change',function(){var e=document.getElementById('end');e.disabled=this.checked;if(this.checked)e.value=''});
+document.getElementById('mais').addEventListener('click',function(e){e.preventDefault();document.getElementById('f').reset();var b=document.getElementById('bt');b.disabled=false;b.textContent=b.dataset.t;show('f');window.scrollTo(0,0)});
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();erro('');
+ var t=sel('tipo')[0],rep=v('rep'),dias=rep==='semanal'?sel('dias').map(Number):[];
+ var d={acao:'cadastro',tipo:'evento',t:TK,hp:v('hp'),titulo:v('tit'),tipoEv:t,tipoOutro:t==='outros'?v('outro'):'',data:v('data'),hora:v('hora'),rep:rep,dias:dias,ate:rep?v('ate'):'',lugar:v('lugar'),end:v('end'),ref:v('ref'),cp:v('cp'),cidade:v('cid'),pessoas:v('pes'),acomp:v('acomp'),publico:sel('pub'),nac:v('nac'),link:v('link'),obs:v('obs'),gratis:document.getElementById('c1').checked?'sim':''};
+ if(!d.titulo)return erro('Escreva o título do evento.');
+ if(!t)return erro('Escolha o tipo do evento.');
+ if(!d.data)return erro('Escolha a data.');
+ if(d.data<iso(hoje)||d.data>iso(max))return erro('A data precisa ser entre hoje e os próximos 3 meses.');
+ if(!d.hora)return erro('Escolha a hora.');
+ if(rep==='semanal'&&!dias.length)return erro('Marque em quais dias da semana o evento acontece.');
+ if(rep&&!d.ate)return erro('Escolha até quando o evento aparece no site.');
+ if(rep&&(d.ate<d.data||d.ate>iso(max)))return erro('“Aparece até” precisa ser depois da data e no máximo 3 meses.');
+ if(!d.lugar)return erro('Escreva o nome do lugar.');
+ if(!d.end&&!document.getElementById('semEnd').checked)return erro('Escreva o endereço ou marque “Não tem endereço”.');
+ if(!d.ref)return erro('Escreva um ponto de referência.');
+ if(d.link&&!/^https:\/\//.test(d.link))return erro('O link precisa começar com https://');
+ if(d.gratis!=='sim')return erro('Marque a declaração de evento gratuito.');
+ envia(d,document.getElementById('bt'),function(){show('ok');window.scrollTo(0,0)})});
+</script></body></html>
