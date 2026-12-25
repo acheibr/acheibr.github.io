@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cadastrar meu grupo · achei!BR</title><meta name="robots" content="index,follow">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&amp;family=Outfit:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#EFE2C8;font-family:Outfit,system-ui,sans-serif;color:#14213D}
+.top{background:#14213D;color:#fff;padding:18px 24px;display:flex;align-items:center;gap:12px}
+.top b{font:500 22px Fraunces,Georgia,serif}.top b i{color:#FFD95E}.top a{margin-left:auto;color:#DCE5FB;font-size:14px;text-decoration:none}
+.wr{max-width:760px;margin:0 auto;padding:28px 18px 60px}
+h1{font:400 44px/1.05 Fraunces,Georgia,serif;margin:0;color:#14213D;text-shadow:0 1px 0 #fff,0 2px 0 #fff,0 3px 0 #D9C59A}
+.sub{display:inline-block;background:#14213D;color:#FFD95E;font:400 italic 20px Fraunces,Georgia,serif;border-radius:12px;padding:6px 14px 8px;margin:12px 0 0 1.2em;box-shadow:0 4px 0 rgba(0,0,0,.2)}
+.intro{font-size:16px;line-height:1.5;margin:18px 0 6px;color:#3C4763}
+.passos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 22px}
+.passos div{background:#14213D;color:#fff;border-radius:14px;padding:12px;font-size:14px;line-height:1.35;box-shadow:0 4px 0 #0A1226}.passos b{display:block;color:#FFD95E;font:500 22px Fraunces,Georgia,serif}
+.card{background:#FBF6EC;border-radius:20px;padding:22px 22px 8px;box-shadow:0 4px 0 #D9C59A,0 10px 24px rgba(20,33,61,.08);margin-bottom:18px}
+.card h2{font:500 22px Fraunces,Georgia,serif;margin:0 0 4px;display:flex;align-items:center;gap:10px}.card h2 span{width:30px;height:30px;border-radius:50%;background:#14213D;color:#FFD95E;display:grid;place-items:center;font:700 14px Outfit}
+.card .ds{font-size:13.5px;color:#6B5A3A;margin:0 0 12px}
+label{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}label em{font-style:normal;font-weight:400;color:#6B5A3A;font-size:13px}
+input,textarea,select{width:100%;border:1.5px solid #D9C59A;background:#fff;border-radius:12px;padding:12px 14px;font:inherit;font-size:15.5px;color:#14213D}
+textarea{min-height:96px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{display:inline-flex;align-items:center;gap:7px;border:1.5px solid #D9C59A;background:#fff;border-radius:99px;padding:8px 14px;font-weight:600;font-size:14px}
+.chips button i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.chips button.on{background:#14213D;color:#fff;border-color:#14213D}
+.up{display:flex;gap:14px;align-items:center;border:2px dashed #D9C59A;border-radius:14px;padding:12px;background:#fff}.up .pv{width:64px;height:64px;border-radius:50%;background:#F6EFE1;display:grid;place-items:center;font:500 22px Fraunces,Georgia,serif;box-shadow:0 0 0 2px #14213D}.up small{display:block;color:#6B5A3A;font-size:13px;margin-top:2px}
+.btn{display:inline-block;background:#14213D;color:#fff;border-radius:99px;padding:9px 16px;font-weight:700;font-size:14px}
+.priv{display:flex;gap:10px;align-items:flex-start;background:#14213D;color:#DCE5FB;border-radius:14px;padding:12px 14px;font-size:13.5px;line-height:1.4;margin:12px 0}.priv b{color:#FFD95E}
+.ck{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;line-height:1.4;margin:12px 0}.ck i{flex:none;width:22px;height:22px;border-radius:6px;background:#14213D;color:#FFD95E;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:14px;margin-top:1px}
+.send{display:block;width:100%;border:0;border-radius:16px;background:#14213D;color:#fff;font:700 18px Outfit;padding:16px;box-shadow:0 5px 0 #0A1226;margin-top:6px}
+.nota{font-size:13px;color:#6B5A3A;text-align:center;margin:10px 0 0}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){h1{font-size:34px}.sub{font-size:17px;margin-left:.8em}.passos{grid-template-columns:1fr}.row2{grid-template-columns:1fr}.card{padding:18px 16px 6px}}
+
+.chips button{cursor:pointer;font-family:inherit;color:#14213D}
+.chips button.on i{box-shadow:0 0 0 2px #fff}
+.up{cursor:pointer}.up .pv{background-size:cover;background-position:center;overflow:hidden}
+.ck{cursor:pointer}.ck input{position:absolute;opacity:0;width:1px;height:1px}.ck i{background:#fff;border:2px solid #14213D;color:transparent}.ck input:checked+i{background:#14213D;color:#FFD95E}
+.send{cursor:pointer}.send:disabled{opacity:.6}
+.err{color:#B3261E;font-size:14px;font-weight:600;text-align:center;margin:10px 0 0;min-height:1em}
+.uma{display:inline-block;background:#FFD95E;color:#14213D;border-radius:99px;padding:3px 12px;font-size:12.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin:0 0 6px}
+.ok{display:none;text-align:center;background:#FBF6EC;border-radius:20px;padding:34px 22px;box-shadow:0 4px 0 #D9C59A}.ok h2{font:400 32px Fraunces,Georgia,serif;margin:0 0 10px}.ok p{font-size:16px;line-height:1.5;color:#3C4763;margin:0 0 18px}
+.ok a{display:inline-block;background:#14213D;color:#fff;border-radius:99px;padding:12px 22px;font-weight:700;text-decoration:none}
+.hp{position:absolute;left:-9999px}
+.dias{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.mini{font-size:13px;color:#6B5A3A;margin:6px 0 0}
+.lk{display:flex;align-items:center;gap:8px;font-size:14px;margin-top:8px}.lk input{width:auto}
+</style></head><body>
+<div class="top"><a href="https://acheibr.es/" style="margin:0;line-height:0"><img src="/logo-natal.webp" alt="achei!BR Barcelona" width="760" height="403" style="height:52px;width:auto"></a><a href="https://acheibr.es/#grupos">← Voltar ao site</a></div>
+<div class="wr">
+<form id="f" novalidate>
+<h1>Cadastrar meu grupo</h1>
+<span class="sub">Grupos de WhatsApp em Barcelona · grátis</span>
+<p class="intro">Seu grupo aparece na parte <b>Grupos e comunidades</b> do achei!BR e, depois de aprovado, você pode divulgar os <b>eventos gratuitos</b> dele na Agenda.</p>
+<div class="passos"><div><b>1</b>Você cadastra o grupo aqui (2 minutos).</div><div><b>2</b>A equipe confirma que você é admin do grupo.</div><div><b>3</b>Grupo no ar + você recebe o seu link para enviar eventos.</div></div>
+<div class="card"><h2><span>1</span>Sobre o grupo</h2><p class="ds">Isso aparece no cartão do grupo no site.</p>
+<label for="nome">Nome do grupo</label><input id="nome" maxlength="60" placeholder="Ex.: Vôlei dos Brasileiros BCN">
+<label>Tipo do grupo <em>(escolha um · define a cor do cartão)</em></label>
+<div class="chips" id="tipo"><button type="button" data-v="Esporte"><i style="background:#0B8A3E"></i>⚽ Esporte</button><button type="button" data-v="Mães e famílias"><i style="background:#C2407A"></i>👶 Mães e famílias</button><button type="button" data-v="Empreendedorismo e trabalho"><i style="background:#2246C6"></i>💼 Empreendedorismo e trabalho</button><button type="button" data-v="Música e dança"><i style="background:#7A4FC9"></i>🎶 Música e dança</button><button type="button" data-v="Idiomas e estudos"><i style="background:#C8641E"></i>🗣 Idiomas e estudos</button><button type="button" data-v="Fé e espiritualidade"><i style="background:#C9962E"></i>🙏 Fé e espiritualidade</button><button type="button" data-v="Amizade e encontros"><i style="background:#1AA39A"></i>💛 Amizade e encontros</button></div>
+<label for="desc">Em poucas palavras, o que o grupo faz? <em>(até 80 letras)</em></label><input id="desc" maxlength="80" placeholder="Ex.: Jogos de vôlei de praia toda semana, todos os níveis">
+<label>Quem pode participar? <em>(marque quantas quiser)</em></label>
+<div class="chips" id="pub"><button type="button" data-v="Aberto a todos" class=on>Aberto a todos</button><button type="button" data-v="Só mulheres 💛">Só mulheres 💛</button><button type="button" data-v="Só homens">Só homens</button><button type="button" data-v="LGBTQIA+ 🏳️‍🌈">LGBTQIA+ 🏳️‍🌈</button><button type="button" data-v="Famílias com crianças">Famílias com crianças</button><button type="button" data-v="Mais de 40">Mais de 40</button></div>
+<div class="row2"><div><label for="nac">Nacionalidade</label><select id="nac"><option>Todas as nacionalidades</option><option>Só brasileiros</option></select></div><div><label for="cid">Cidade ou região</label><input id="cid" maxlength="50" placeholder="Ex.: Barcelona, Badalona…"></div></div>
+<label>Logo ou foto do grupo <em>(opcional)</em></label>
+<label class="up" for="logo" style="font-weight:400;margin:0"><span class="pv" id="pv">?</span><div><span class="btn">Escolher imagem</span><small>Sem logo, aparecem as iniciais do grupo.</small></div></label>
+<input type="file" id="logo" accept="image/*" style="display:none">
+<label for="wa">Link de convite do grupo de WhatsApp</label><input id="wa" inputmode="url" placeholder="https://chat.whatsapp.com/…">
+<p class="ds" style="margin-top:6px">É o botão de WhatsApp que aparece no cartão. No WhatsApp: informações do grupo → Convidar via link → Copiar.</p>
+</div>
+<div class="card"><span class="uma">Preenchido uma única vez</span><h2><span>2</span>Sobre você, admin do grupo</h2><p class="ds">Isso <b>não aparece no site</b>. É só para a equipe confirmar que o grupo é seu.</p>
+<div class="row2"><div><label for="adm">Seu nome</label><input id="adm" maxlength="60" placeholder="Nome e sobrenome"></div><div><label for="whats">Seu WhatsApp</label><input id="whats" inputmode="tel" maxlength="20" placeholder="+34 …"></div></div>
+<div class="row2"><div><label for="email">Seu e-mail</label><input id="email" type="email" maxlength="80" placeholder="voce@email.com"></div><div><label for="ig">Seu Instagram <em>(opcional)</em></label><input id="ig" maxlength="40" placeholder="@seuperfil"></div></div>
+<label for="outros">Outros admins <em>(opcional · até 2 · nome e WhatsApp)</em></label><input id="outros" maxlength="160" placeholder="Ex.: Ana +34 6…, Carla +34 6…">
+<p class="mini">Cada admin pode receber o próprio link para enviar eventos.</p>
+<div class="priv">🔒<span><b>Como confirmamos que o grupo é seu:</b> a equipe do achei!BR entra no grupo pelo link e confere se o seu número aparece como <b>admin</b>. Se precisar, te mandamos uma mensagem no WhatsApp. Só depois disso o grupo vai ao ar.</span></div>
+<label for="obs">Observações <em>(opcional)</em></label><textarea id="obs" maxlength="500" placeholder="Ex.: iniciantes são bem-vindos; traga sua garrafa de água…"></textarea>
+<input class="hp" id="hp" tabindex="-1" autocomplete="off">
+<label class="ck" style="font-weight:400"><input type="checkbox" id="c1"><i>✓</i><span>Sou admin deste grupo e autorizo a divulgação no achei!BR.</span></label>
+<label class="ck" style="font-weight:400"><input type="checkbox" id="c2"><i>✓</i><span>Entendo que a agenda é só para <b>eventos gratuitos</b>. Evento pago divulgado como grátis = um aviso e, se repetir, o grupo sai do site.</span></label>
+<button class="send" id="bt" data-t="Enviar para aprovação">Enviar para aprovação</button>
+<p class="err" id="err"></p>
+<p class="nota">Respondemos em até 48 horas.</p>
+</div>
+</form>
+<div class="ok" id="ok"><h2>Recebemos! 🎉</h2><p>Obrigada por cadastrar o seu grupo. A equipe do achei!BR vai conferir e responde em até 48 horas.<br>Depois de aprovado, você recebe o seu link para enviar os eventos gratuitos do grupo.</p><a href="https://acheibr.es/#grupos">Voltar ao achei!BR</a></div>
+</div>
+<script>
+var EX="https://script.google.com/macros/s/AKfycbx8bNujQXSWSslgR_FPnI5qdbpku1kbP26klg7be6qgNuZJYj2GjX48iAf1ZCCdbPElBw/exec";
+function chips(id,multi){var b=document.getElementById(id);b.addEventListener('click',function(e){var t=e.target.closest('button');if(!t)return;if(!multi){[].forEach.call(b.children,function(x){x.classList.remove('on')});t.classList.add('on')}else{t.classList.toggle('on')}if(b.onmudou)b.onmudou()});}
+function sel(id){return [].map.call(document.querySelectorAll('#'+id+' button.on'),function(x){return x.dataset.v})}
+function v(id){var e=document.getElementById(id);return e?e.value.trim():''}
+function erro(t){var e=document.getElementById('err');e.textContent=t;if(t)e.scrollIntoView({block:'center',behavior:'smooth'})}
+function envia(d,btn,ok){btn.disabled=true;btn.textContent='Enviando…';
+ fetch(EX,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)}).then(function(r){return r.json()}).then(function(j){
+  if(j.ok){ok()}else{btn.disabled=false;btn.textContent=btn.dataset.t;erro(j.erro==='link'?'Este link não está ativo. Fale com a equipe do achei!BR.':j.erro==='gratis'?'A agenda é só para eventos gratuitos.':j.erro==='limite'?'Muitos envios agora. Tente de novo daqui a pouco.':'Confira os campos e tente de novo.')}
+ }).catch(function(){btn.disabled=false;btn.textContent=btn.dataset.t;erro('Não conseguimos enviar. Confira sua internet e tente de novo.')})}
+
+chips('tipo',false);chips('pub',true);
+var LOGO='';
+function inic(n){return (n||'').split(/\s+/).filter(function(w){return w&&!/^(de|da|do|dos|das|e)$/i.test(w)}).slice(0,2).map(function(w){return w[0]}).join('').toUpperCase()||'?'}
+document.getElementById('nome').addEventListener('input',function(){if(!LOGO)document.getElementById('pv').textContent=inic(this.value)});
+document.getElementById('logo').addEventListener('change',function(){var f=this.files[0];if(!f)return;var im=new Image();im.onload=function(){
+ var s=220,c=document.createElement('canvas');c.width=c.height=s;var x=c.getContext('2d'),m=Math.min(im.width,im.height);x.fillStyle='#fff';x.fillRect(0,0,s,s);x.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,s,s);
+ var q=.85,u=c.toDataURL('image/webp',q);if(u.indexOf('data:image/webp')!==0)u=c.toDataURL('image/jpeg',q);while(u.length>44000&&q>.3){q-=.15;u=c.toDataURL(u.indexOf('webp')>0?'image/webp':'image/jpeg',q)}
+ LOGO=u.length<=44000?u:'';var p=document.getElementById('pv');p.textContent='';p.style.backgroundImage='url('+LOGO+')';URL.revokeObjectURL(im.src)};im.src=URL.createObjectURL(f)});
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();erro('');
+ var d={acao:'cadastro',tipo:'grupo',hp:v('hp'),nome:v('nome'),desc:v('desc'),publico:sel('pub'),nac:v('nac'),cidade:v('cid'),logo:LOGO,wa:v('wa'),admin:v('adm'),whats:v('whats'),email:v('email'),ig:v('ig'),outros:v('outros'),obs:v('obs')};
+ var t=sel('tipo')[0];
+ if(!d.nome)return erro('Escreva o nome do grupo.');
+ if(!t)return erro('Escolha o tipo do grupo.');
+ if(!d.desc)return erro('Conte em poucas palavras o que o grupo faz.');
+ if(!/^https:\/\/chat\.whatsapp\.com\/[A-Za-z0-9]+/.test(d.wa))return erro('Cole o link de convite do grupo (começa com https://chat.whatsapp.com/).');
+ if(!d.admin||!d.whats)return erro('Escreva seu nome e seu WhatsApp.');
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email))return erro('Confira o seu e-mail.');
+ if(!document.getElementById('c1').checked||!document.getElementById('c2').checked)return erro('Marque as duas caixinhas para enviar.');
+ d.tipoG=t;
+ envia(d,document.getElementById('bt'),function(){document.getElementById('f').style.display='none';var o=document.getElementById('ok');o.style.display='block';window.scrollTo(0,0)})});
+</script></body></html>
