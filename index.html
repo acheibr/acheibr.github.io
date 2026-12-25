@@ -822,6 +822,8 @@ t.querySelectorAll(".vitI[data-i]").forEach(a=>a.addEventListener("click",e=>{e.
 #agcg .y .tt span{color:#14213D!important;text-shadow:none}
 #agcg .tb h3{text-shadow:none!important;color:#14213D!important}
 #agcg .gN h4{text-shadow:0 1px 0 #B8862A,0 2px 0 #8A6418,0 3px 0 #0A1226!important;-webkit-font-smoothing:antialiased}
+/* cartões dos grupos: todos em azul-marinho, a cor vem do logo */
+#agcg .gN{border-color:#14213D}#agcg .gN .tp{background:#14213D;height:80px}#agcg .gN .tp:after{display:none}#agcg .gN .lgG{box-shadow:0 0 0 3px #F6EFE1}
 #agcg .aviso{display:flex!important;align-items:center;gap:12px;background:#14213D!important;color:#fff!important;border:2px dashed #FFD95E;border-radius:16px;padding:12px 18px!important;font-size:16px!important;margin:16px 0 4px!important;max-width:760px}
 #agcg .aviso b{color:#FFD95E}#agcg .aviso a{color:#FFD95E!important;white-space:nowrap}
 @media(max-width:700px){#agcg .hdr{align-items:stretch!important}#agcg .bigSh{width:auto;align-self:stretch;justify-content:center;box-sizing:border-box}
@@ -959,7 +961,7 @@ function partilha(txt,url){if(navigator.share){navigator.share({text:txt,url:url
 window.agShare=function(k,id){if(k==="grupos")partilha("Grupos de brasileiros em Barcelona no achei!BR 💛","https://acheibr.es/#grupos");else if(k==="agenda")partilha("Agenda da comunidade: eventos gratuitos dos grupos brasileiros em Barcelona 📅","https://acheibr.es/#agenda");else if(k==="g"){var g=grupo(id);partilha((g.nome||"Grupo")+" no achei!BR 💛",link("g",id))}else{var o=OC[id];if(o)partilha(o.ev.titulo+" · "+o.d.getDate()+" de "+MES[o.d.getMonth()]+" 📅",link("e",o.ev.id))}};
 /* ----- grupos ----- */
 function cardG(g){var c=COR[g.tipo]||"#B58863",lg=g.logo?'<span class="lgG" style="background:#F6EFE1 url(\''+E(g.logo)+'\') center/cover"></span>':'<span class="lgG"><span class="mono">'+E(ini(g.nome))+'</span></span>';
- var tg=[g.tipo].concat(g.publico&&g.publico.indexOf("Só mulheres")>=0?["Só mulheres"]:[]).filter(Boolean).map(function(t){return "<span>"+E(t)+"</span>"}).join("");
+ var tg=[g.tipo].concat((g.publico||[]).some(function(x){return x.indexOf("Só mulheres")===0})?["Só mulheres"]:[]).filter(Boolean).map(function(t){return "<span>"+E(t)+"</span>"}).join("");
  return '<div class="gN" id="g-'+E(g.id)+'" style="--c:'+c+'"><div class="tp"></div><div class="in">'+lg+'<h4>'+E(g.nome)+'</h4><div class="tg">'+tg+'</div>'+(g.desc?'<p class="gD">'+E(g.desc)+'</p>':'')+'<div class="ibs">'+(g.wa?'<a class="ib wa" href="'+E(g.wa)+'" target="_blank" rel="noopener" aria-label="Entrar no grupo de WhatsApp">'+svg("Wa",22)+'</a>':'')+'<a class="ib sh" href="#" onclick="agShare(\'g\',\''+E(g.id)+'\');return false" aria-label="Compartilhar">'+svg("Sh")+'</a></div></div></div>'}
 function montaG(){var r=$("agGr");if(!r)return;if(!G.length){r.innerHTML='<div class="vazio"><b>Seja o primeiro grupo do achei!BR</b>Tem um grupo de WhatsApp de brasileiros em Barcelona? Cadastre grátis.<br><a class="ctaN" href="'+CAD+'" target="_blank" rel="noopener">Cadastrar meu grupo</a></div>';r.classList.add("agV");return}
  r.classList.remove("agV");r.innerHTML=G.map(cardG).join("")}
