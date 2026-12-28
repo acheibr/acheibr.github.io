@@ -112,7 +112,7 @@ main{display:block;position:relative;margin-top:-78px!important;padding-bottom:9
 <div class="row2"><div><label for="adm">Seu nome</label><input id="adm" maxlength="60" placeholder="Nome e sobrenome"></div><div><label for="whats">Seu WhatsApp</label><input id="whats" inputmode="tel" maxlength="20" placeholder="+34 …"></div></div>
 <div class="row2"><div><label for="email">Seu e-mail</label><input id="email" type="email" maxlength="80" placeholder="voce@email.com"></div><div><label for="ig">Seu Instagram <em>(opcional)</em></label><input id="ig" maxlength="40" placeholder="@seuperfil"></div></div>
 <input type="hidden" id="outros" value="">
-<div class="priv">🔒<span><b>Como confirmamos que o grupo é seu:</b> a equipe do achei!BR entra no grupo pelo link e confere se o seu número aparece como <b>admin</b>. Se precisar, te mandamos uma mensagem no WhatsApp. Só depois disso o grupo vai ao ar.</span></div>
+<div class="priv">🔒<span><b>O grupo entra no site na hora.</b> Depois, a equipe do achei!BR confere se o seu número aparece como <b>admin</b>. Se algo não estiver certo, o grupo pode sair do site.</span></div>
 <label for="obs">Observações <em>(opcional)</em></label><textarea id="obs" maxlength="500" placeholder="Ex.: iniciantes são bem-vindos; traga sua garrafa de água…"></textarea>
 <input class="hp" id="hp" tabindex="-1" autocomplete="off">
 <label class="ck" style="font-weight:400"><input type="checkbox" id="c1"><i>✓</i><span>Sou admin e responsável por este grupo, e autorizo a divulgação no achei!BR.</span></label>
@@ -122,10 +122,10 @@ main{display:block;position:relative;margin-top:-78px!important;padding-bottom:9
 </div>
 </form>
 <div id="rev"><div class="card"><h2>Confira antes de enviar</h2><p class="ds">Está tudo certo? Se não, volte e corrija.</p><dl id="revL"></dl>
-<p class="err" id="errR"></p><div class="na"><button type="button" class="bt o" id="voltaF">Voltar e corrigir</button><button type="button" class="bt" id="confF" data-t="Está certo, enviar">Está certo, enviar</button></div><p class="nota">Respondemos em até 48 horas.</p></div></div>
-<div class="ok" id="ok"><h2>Recebemos! 🎉</h2><p>Obrigada por cadastrar o seu grupo.<br>A nossa equipe responde em até 48 horas.</p>
-<div id="okM"><h3>O grupo faz eventos?</h3><div class="okE"><div><b>Gratuitos</b><span>Depois de aprovado, divulgue de graça na Agenda.</span></div><div><b>Pagos</b><span>Divulgue com um anúncio no site.</span><a class="lkA" href="https://acheibr.es/#vitAg">Ver anúncios</a></div></div>
-<h3>Precisa corrigir algo?</h3><p>Enviamos um e-mail com o link para alterar.<br>Olhe também no spam.</p></div>
+<p class="err" id="errR"></p><div class="na"><button type="button" class="bt o" id="voltaF">Voltar e corrigir</button><button type="button" class="bt" id="confF" data-t="Está certo, enviar">Está certo, enviar</button></div><p class="nota" id="notaF">O grupo aparece no site em poucos minutos.</p></div></div>
+<div class="ok" id="ok"><h2>Seu grupo está no ar! 🎉</h2><p>Obrigada por fazer parte do achei!BR.<br>Ele aparece no site em poucos minutos.</p>
+<div id="okM"><h3>O grupo faz eventos?</h3><div class="okE"><div><b>Gratuitos</b><span>Publique de graça na Agenda, com o link que enviamos por e-mail.</span></div><div><b>Pagos</b><span>Divulgue com um anúncio no site.</span><a class="lkA" href="https://acheibr.es/#vitAg">Ver anúncios</a></div></div>
+<h3>Precisa corrigir algo?</h3><p>Enviamos um e-mail com o link para alterar e o dos eventos.<br>Olhe também no spam.</p></div>
 <a href="https://acheibr.es/#grupos">Voltar ao achei!BR</a></div>
 </div>
 <aside class="pvw" id="pvw" aria-label="Prévia do cartão"><div class="pvb"><div class="gc"><span class="gl" id="gcL"></span><h4 id="gcN"></h4><div class="gt" id="gcT"></div><p id="gcD"></p><div class="gb"><i class="s"><svg><use href="#agSh"/></svg></i><i class="z"><svg><use href="#agWa"/></svg>Entrar no grupo</i></div></div></div><small>Assim o seu grupo aparece no site</small></aside></main>
@@ -199,7 +199,7 @@ if(ALT)(function(){var $=function(i){return document.getElementById(i)},f=$('f')
   [].forEach.call($('nac').children,function(b){b.classList.toggle('on',b.dataset.v===d.nac||(d.nac==='Só brasileiros'&&b.dataset.v.indexOf(d.nac)===0))});
   
   LOGO=d.logo||'';$('pv').textContent=LOGO?'':inic(d.nome);if(LOGO){$('pv').style.backgroundImage='url('+LOGO+')';$('tiraL').style.display='block'}
-  $('tit1').textContent='Alterar meu grupo';$('intro').textContent='Mude só o que precisar e clique em Continuar. A equipe confere antes de aparecer no site.';document.title='Alterar meu grupo · achei!BR';
+  $('tit1').textContent='Alterar meu grupo';$('notaF').textContent='A equipe confere a mudança em até 48 horas.';$('intro').textContent='Mude só o que precisar e clique em Continuar. A equipe confere antes de aparecer no site.';document.title='Alterar meu grupo · achei!BR';
   $('carrA').style.display='none';passo(1)
  }).catch(function(){fim('Não conseguimos abrir. Confira sua internet e abra o link de novo.')})})();
 document.getElementById('voltaF').addEventListener('click',function(){if(document.getElementById('confF').disabled)return;erro('');passo(1)});
