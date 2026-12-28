@@ -930,6 +930,7 @@ html body #agcg .band .tt span{margin-left:0!important}
 <p class="aviso"><span style="font-size:26px">📣</span><span><b>Só eventos gratuitos dos grupos.</b> Shows e festas com ingresso? <a href="#" onclick="var a=document.getElementById('vitAg');a&&a.scrollIntoView({behavior:'smooth',block:'start'});return false">Anuncie no banner →</a></span></p>
 <div class="diaT" id="agDT" style="display:none"></div>
 <div class="row" id="agEv"></div>
+<div class="ctaL"><button type="button" class="ctaN evB" onclick="abreEv()">📅 Publicar um evento grátis</button></div>
 </div></section>
 <div id="agM"></div><div id="agC"></div>
 </div><script id="agcgJs">(function(){
@@ -988,7 +989,7 @@ function quandoTxt(ev,d){if(ev.rep==="quinzenal")return "A cada 15 dias";if(ev.r
 function mapa(ev){return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent([ev.end||ev.lugar,ev.cp,ev.cidade||"Barcelona"].filter(Boolean).join(", "))}
 function lista(){var r=$("agEv"),t=$("agDT");if(!r)return;var L=ocsF().map(function(o){return [o,OC.indexOf(o)]});
  if(diaSel){L=L.filter(function(x){return iso(x[0].d)===diaSel});var d=pd(diaSel);t.innerHTML='<b>'+DL[d.getDay()][0].toUpperCase()+DL[d.getDay()].slice(1)+', '+d.getDate()+' de '+MES[d.getMonth()]+'</b> · '+(L.length===1?"1 evento":L.length+" eventos")+' <a href="#" onclick="agTodos();return false">✕ Ver todos os dias</a>';t.style.display=""}else{t.style.display="none";var vis={};L=L.filter(function(x){var k=x[0].ev.id;if(vis[k])return false;vis[k]=1;return true})}
- if(!L.length){r.classList.add("agV");r.innerHTML='<div class="vazio"><b>'+(OC.length?"Nenhum evento neste dia":"A agenda está começando")+'</b>'+(OC.length?"Escolha outro dia ou veja o mês inteiro.":"Seu grupo faz encontros, jogos ou treinos gratuitos? Divulgue aqui, grátis.")+'<br><a class="ctaN" href="'+CAD+'" target="_blank" rel="noopener">Cadastrar meu grupo e divulgar eventos</a></div>';return}
+ if(!L.length){r.classList.add("agV");r.innerHTML='<div class="vazio"><b>'+(OC.length?"Nenhum evento neste dia":"A agenda está começando")+'</b>'+(OC.length?"Escolha outro dia ou veja o mês inteiro.":"Seu grupo faz encontros, jogos ou treinos gratuitos? Divulgue aqui, grátis.")+'</div>';return}
  r.classList.remove("agV");r.innerHTML=L.map(function(x){return tick(x[0],x[1])}).join("")}
 window.agTodos=function(){diaSel=null;dias();lista()};
 /* ----- janela Ver mais ----- */
@@ -1686,7 +1687,7 @@ function falarBusiness(tipo){var e="contato@acheibr.es",su=tipo==="parceria"?"Pa
 <script>
 /* abre automaticamente os cartões enquanto o guia tem poucos negócios (até 20) */
 (function(){var LIM=20,n=0,iv=setInterval(function(){n++;var cs=document.querySelectorAll('.card.biz');
- if(cs.length&&cs.length<=LIM){cs.forEach(function(c){if(c.dataset.auto)return;var t=[...c.querySelectorAll('[role=button]')].find(function(e){return /Ver mais/.test(e.textContent)});if(t){c.dataset.auto=1;t.click()}})}
+ if(cs.length&&cs.length<=LIM){cs.forEach(function(c){if(c.dataset.auto)return;var t=[...c.querySelectorAll('[role=button]')].find(function(e){return /Ver mais/.test(e.textContent)});if(t){c.dataset.auto=1}})}
  if(n>40)clearInterval(iv)},500)})();
 </script>
 <script>/* centraliza logos com espaço em branco */
@@ -2906,4 +2907,88 @@ html body :is(#grupos,#agenda) .hdr h2{font-size:36px!important;line-height:1.12
 <script>(function(){var G=document.getElementById("bizgrid");if(!G)return;var D=document.getElementById("negocios").parentElement,F=document.createElement("div"),t;F.className="bsF";F.hidden=true;if(D!==document.body){document.body.style.backgroundColor=getComputedStyle(D).backgroundColor;D.style.setProperty("background","transparent","important")}document.body.appendChild(F);
 function f(){var v=function(c){return [].filter.call(G.querySelectorAll(c),function(e){return e.offsetHeight})},b=v(".biz.bas"),t2=v(".biz");if(!t2.length){F.hidden=true;return}F.hidden=false;var Y=window.scrollY,M=document.getElementById("fxMapa")||document.getElementById("menuWrap"),a=M.getBoundingClientRect().bottom,z=0,c=1e9;t2.forEach(function(e){z=Math.max(z,e.getBoundingClientRect().bottom)});b.forEach(function(e){c=Math.min(c,e.getBoundingClientRect().top)});z+=34;if(c>z)c=z;F.style.left=0;F.style.width=document.documentElement.clientWidth+"px";F.style.top=(a+Y)+"px";F.style.height=(z-a)+"px";F.style.setProperty("--c",Math.max(560,c-a)+"px")}
 function q(){if(!t)t=setTimeout(function(){t=0;f()},300)}new MutationObserver(q).observe(G,{childList:true,subtree:true,attributes:true,attributeFilter:["class","style","hidden"]});if(window.ResizeObserver){var ro=new ResizeObserver(q);ro.observe(G);ro.observe(document.body)}addEventListener("resize",q);addEventListener("load",q);q()})()</script>
+<style>/* 28/12: cartões fechados (foto, nome, contatos e "Ver mais") */
+#bizgrid .card.fcd .pz,#bizgrid .card.fcd .stB,#bizgrid .card.fcd .bDesc,#bizgrid .card.fcd .chB,#bizgrid .card.fcd .waB,#bizgrid .card.fcd .shC,#bizgrid .card.fcd .hBox,#bizgrid .card.fcd .carD,#bizgrid .card.fcd .carN,#bizgrid .card.fcd .carA{display:none!important}
+#bizgrid .card.fcd{height:auto!important;min-height:0!important;padding-bottom:0!important;display:flex!important;flex-direction:column}
+#bizgrid .card.prem.fcd>span:first-child{height:172px!important;overflow:hidden}
+#bizgrid .card.prem.fcd .car{height:100%!important;overflow:hidden!important}#bizgrid .card.prem.fcd .car>*{height:100%!important}
+#bizgrid .card.prem.fcd>span:nth-child(2){flex:1 0 auto!important}
+#bizgrid .card.bas.fcd>span:nth-child(2){flex:1 0 auto!important;min-height:0!important;height:auto!important;padding-bottom:4px!important}
+#bizgrid .card.fcd .rodS{position:static!important;flex:none;height:27px}#bizgrid .card.bas.fcd .rodS{margin:0;border-radius:0 0 14px 14px}
+#bizgrid .pvM{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 12px 12px;margin:0!important;flex:none}
+#bizgrid .pvM>*{box-sizing:border-box;min-width:0;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:11px;padding:9px 4px;font:600 13px/1.2 Outfit,system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+#bizgrid .pvM>.pvW{background:#25D366;color:#06301A}#bizgrid .pvM>.pv1{grid-column:1/-1}
+#bizgrid .pvM>.pvF{grid-column:1/-1;padding:0;align-items:stretch;gap:8px;border-radius:0;cursor:default}
+#bizgrid .pvF button{border:0;border-radius:11px;cursor:pointer;margin:0;min-height:40px;transition:filter .15s}
+#bizgrid .pvS{flex:0 0 44px;padding:0;display:flex;align-items:center;justify-content:center;background:#DCE5FB;color:#2246C6}
+#bizgrid .pvV{flex:1;background:#FFD95E;color:#14213D;font:600 14.5px Outfit,system-ui,sans-serif}
+#bizgrid .pvM>*:hover:not(.pvF),#bizgrid .pvF button:hover{filter:brightness(.95)}#bizgrid .pvM :focus-visible{outline:3px solid #14213D;outline-offset:2px}
+#bizgrid .card.prem.fcd .pvM :focus-visible{outline-color:#fff}
+#bizgrid .card.prem.fcd>span:first-child{padding:0!important}#bizgrid#bizgrid#bizgrid .card.prem.fcd>span:first-child>span[style*="width:78px"]{border-radius:50%!important;margin:auto!important}
+</style><script>/* 28/12: monta o cartão fechado; "Ver mais" abre o cartão completo */
+(function(){try{
+var g=document.getElementById("bizgrid");if(!g||typeof window.abrirFicha!=="function")return;
+var l=(document.documentElement.lang||"pt").slice(0,2),TV={es:"Ver más",en:"See more"}[l]||"Ver mais",TC={es:"Compartir",en:"Share"}[l]||"Compartilhar";
+function X(c){return(window._N||[])[+c.dataset.i]}
+function abre(c){if(c.classList.contains("prem"))window.abrirFicha(+c.dataset.i);else{var n=c.children[1]||c;n.dispatchEvent(new MouseEvent("click",{bubbles:true,cancelable:true}))}}
+function um(c){if(c.querySelector(".pvM")||c.classList.contains("emp"))return;var x=X(c);if(!x)return;
+var m=document.createElement("div");m.className="pvM";
+[["wa.me","WhatsApp","pvW"],["instagram.com","Instagram","pvI"]].forEach(function(a){var e=c.querySelector('[data-href*="'+a[0]+'"]');if(!e)return;var k=document.createElement("span");k.className=a[2];k.setAttribute("role","link");k.tabIndex=0;k.dataset.href=e.dataset.href;var s=e.querySelector("svg");if(s)k.appendChild(s.cloneNode(true));k.appendChild(document.createTextNode(a[1]));k.onclick=function(v){v.preventDefault();v.stopPropagation();window.open(k.dataset.href,"_blank","noopener")};k.onkeydown=function(v){if(v.key==="Enter")k.click()};m.appendChild(k)});
+if(m.children.length===1)m.firstChild.classList.add("pv1");
+var f=document.createElement("div");f.className="pvF";
+var s=document.createElement("button");s.type="button";s.className="pvS";s.setAttribute("aria-label",TC+" "+x.n);s.innerHTML='<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>';
+s.onclick=function(v){v.preventDefault();v.stopPropagation();window.shareMenu(s,"https://acheibr.es/?n="+window.slugN(x.n),"Olha o que eu encontrei no achei!BR: "+x.n)};
+var b=document.createElement("button");b.type="button";b.className="pvV";b.textContent=TV;b.setAttribute("aria-label",TV+": "+x.n);b.onclick=function(v){v.preventDefault();v.stopPropagation();abre(c)};
+f.appendChild(s);f.appendChild(b);m.appendChild(f);
+var r=c.querySelector(":scope>.rodS");if(r)c.insertBefore(m,r);else c.appendChild(m);c.classList.add("fcd")}
+var t;function tudo(){t=0;g.querySelectorAll(".card").forEach(function(c){um(c);var r=c.querySelector(":scope>.rodS"),m=c.querySelector(":scope>.pvM");if(r&&m&&m.nextElementSibling!==r)c.insertBefore(m,r)})}
+new MutationObserver(function(){if(!t)t=setTimeout(tudo,30)}).observe(g,{childList:true,subtree:true});tudo();
+g.addEventListener("click",function(e){if(!e.isTrusted)return;var c=e.target.closest(".card.prem.fcd");if(!c||e.target.closest(".pvM,.fita,[data-href]"))return;e.preventDefault();e.stopPropagation();abre(c)},true);
+}catch(e){console.warn(e)}})()</script>
+<style>/* 28/12: publicar evento */
+#evD{border:0;border-radius:22px;padding:0;width:min(460px,calc(100vw - 24px));background:#fff;color:#14213D;font:400 16px/1.5 Outfit,system-ui,sans-serif;box-shadow:0 24px 60px -18px rgba(20,33,61,.55)}#evD::backdrop{background:rgba(20,33,61,.6)}
+#evD .eH{background:#14213D;color:#fff;padding:20px 54px 18px 22px;position:relative}#evD h3{font:400 26px/1.2 Fraunces,Georgia,serif;margin:0}#evD h3 i{color:#FFD95E}#evD .eH small{display:block;font-size:14.5px;color:#DCE5FB;margin-top:4px}
+#evD .eX{position:absolute;right:12px;top:12px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:20px;cursor:pointer}
+#evD .eB{padding:16px 18px 20px;display:grid;gap:12px}#evD .eO{border:1.5px solid #C9D5F2;border-radius:16px;padding:14px 16px}#evD .eO b{display:block;font:500 19px/1.3 Fraunces,Georgia,serif}#evD .eO p{margin:3px 0 10px;font-size:15px;color:#4A5470}
+#evD .bt{display:flex;align-items:center;justify-content:center;width:100%;box-sizing:border-box;min-height:46px;border:0;border-radius:12px;background:#FFD95E;color:#14213D;font:600 16px Outfit,system-ui,sans-serif;text-decoration:none;cursor:pointer}#evD .bt.az{background:#2246C6;color:#fff}#evD .bt:disabled{opacity:.6}
+#evD input{width:100%;box-sizing:border-box;min-height:46px;border:1.5px solid #B9C7EE;border-radius:12px;padding:8px 12px;font:400 16px Outfit,system-ui,sans-serif;margin:0 0 10px;color:#14213D}#evD label{font-size:14.5px;font-weight:600;display:block;margin-bottom:4px}#evD .eM{margin:10px 0 0;font-size:14.5px}#evD .eM:empty{display:none}#evD .ru{color:#A32020}
+#evD :focus-visible,.evB:focus-visible{outline:3px solid #2246C6;outline-offset:2px}#agcg .evB{border:0;cursor:pointer}
+</style><dialog id="evD" aria-labelledby="evT"></dialog><script>(function(){try{
+var EX="https://script.google.com/macros/s/AKfycbx8bNujQXSWSslgR_FPnI5qdbpku1kbP26klg7be6qgNuZJYj2GjX48iAf1ZCCdbPElBw/exec";
+var l=(document.documentElement.lang||"pt").slice(0,2),T={
+pt:["Publicar um evento grátis","Publicar um evento <i>grátis</i>","Os eventos são publicados pelos grupos do guia.","Meu grupo ainda não está aqui","Cadastre o grupo primeiro. Depois de aprovado, você recebe por e-mail o link para publicar os eventos.","Cadastrar meu grupo grátis","Meu grupo já está no achei!BR","Mandamos de novo o link para publicar os seus eventos.","E-mail do admin do grupo","Receber o link","Enviando…","Confira o e-mail.","Pronto! Se o seu grupo já foi aprovado, o link chega em poucos minutos. Veja também no spam.","Não conseguimos enviar. Tente de novo em um minuto.","Fechar"],
+es:["Publicar un evento gratis","Publicar un evento <i>gratis</i>","Los eventos los publican los grupos de la guía.","Mi grupo todavía no está aquí","Registra primero el grupo. Cuando esté aprobado, recibirás por e-mail el enlace para publicar los eventos.","Registrar mi grupo gratis","Mi grupo ya está en achei!BR","Te enviamos de nuevo el enlace para publicar tus eventos.","E-mail del admin del grupo","Recibir el enlace","Enviando…","Revisa el e-mail.","¡Listo! Si tu grupo ya está aprobado, el enlace llega en unos minutos. Mira también en spam.","No hemos podido enviarlo. Inténtalo de nuevo en un minuto.","Cerrar"],
+en:["Post a free event","Post a <i>free</i> event","Events are posted by the groups in the guide.","My group is not here yet","List your group first. Once approved, you get a link by email to post your events.","List my group for free","My group is already on achei!BR","We will send you the link to post your events again.","Group admin's email","Get the link","Sending…","Please check the email.","Done! If your group is approved, the link arrives in a few minutes. Check your spam too.","We could not send it. Try again in a minute.","Close"]}[l]||0;if(!T)return;
+var D=document.getElementById("evD");
+D.innerHTML='<div class="eH"><h3 id="evT">'+T[1]+'</h3><small>'+T[2]+'</small><button type="button" class="eX" aria-label="'+T[14]+'">×</button></div><div class="eB"><div class="eO"><b>'+T[3]+'</b><p>'+T[4]+'</p><a class="bt" href="https://acheibr.es/grupos/">'+T[5]+'</a></div><form class="eO" novalidate><b>'+T[6]+'</b><p>'+T[7]+'</p><label for="evE">'+T[8]+'</label><input id="evE" type="email" autocomplete="email" inputmode="email" maxlength="100"><button class="bt az">'+T[9]+'</button><p class="eM" role="status"></p></form></div>';
+D.querySelector(".eX").onclick=function(){D.close()};D.addEventListener("click",function(e){if(e.target===D)D.close()});
+var F=D.querySelector("form"),B=F.querySelector("button"),M=F.querySelector(".eM");
+F.onsubmit=function(e){e.preventDefault();var m=document.getElementById("evE").value.trim();M.className="eM ru";if(!/^[^@\s,;]+@[^@\s,;]+\.[^@\s,;]+$/.test(m)){M.textContent=T[11];return}M.textContent="";B.disabled=true;B.textContent=T[10];
+fetch(EX,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({acao:"cadastro",tipo:"grLink",email:m})}).then(function(r){return r.json()}).then(function(j){if(!j||!j.ok)throw 0;M.className="eM";M.textContent=T[12];B.textContent=T[9];setTimeout(function(){B.disabled=false},20000)}).catch(function(){M.textContent=T[13];B.disabled=false;B.textContent=T[9]})};
+window.abreEv=function(){M.textContent="";D.showModal()};
+document.querySelectorAll(".evB").forEach(function(b){b.textContent="📅 "+T[0]});
+}catch(e){console.warn(e)}})()</script>
+<script>/* 28/12: contador de visitas do site. So numeros, 1 por aparelho por dia, sem dados da pessoa */
+(function(){try{
+var EX="https://script.google.com/macros/s/AKfycbx8bNujQXSWSslgR_FPnI5qdbpku1kbP26klg7be6qgNuZJYj2GjX48iAf1ZCCdbPElBw/exec",q=location.search,L=null;try{L=localStorage;L.getItem("x")}catch(e){return}
+if(/[?&]equipe=1\b/.test(q)||/[?&]equipe=0\b/.test(q)){var on=/equipe=1/.test(q);on?L.setItem("ab_eq","1"):L.removeItem("ab_eq");history.replaceState(null,"",location.pathname);var av=document.createElement("div");av.setAttribute("role","status");av.textContent=on?"Pronto! As visitas deste aparelho não entram na contagem 💛":"Este aparelho voltou a ser contado";av.style.cssText="position:fixed;left:50%;top:24px;transform:translateX(-50%);z-index:2147483000;background:#14213D;color:#FFD95E;font:600 16px Outfit,sans-serif;padding:14px 22px;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.35);max-width:88vw;text-align:center";document.body.appendChild(av);setTimeout(function(){av.remove()},6000)}
+if(L.getItem("ab_eq")||/[?&]noclick/.test(q)||navigator.webdriver||/bot|crawl|spider|preview|lighthouse/i.test(navigator.userAgent))return;
+var D=new Date(),dia=D.getFullYear()+"-"+(D.getMonth()+1)+"-"+D.getDate(),V;try{V=JSON.parse(L.getItem("ab_vs")||"{}")}catch(e){V={}}
+var antes=!!V.d;if(V.d!==dia)V={d:dia,k:{}};
+var F=[],t;function vai(){clearTimeout(t);t=0;if(!F.length)return;var b=JSON.stringify({acao:"cadastro",tipo:"visita",k:F.splice(0,25)});try{if(navigator.sendBeacon&&navigator.sendBeacon(EX,new Blob([b],{type:"text/plain;charset=utf-8"})))return}catch(e){}fetch(EX,{method:"POST",mode:"no-cors",keepalive:true,headers:{"Content-Type":"text/plain;charset=utf-8"},body:b}).catch(function(){})}
+function c(a,n){var k=a+"|"+n;if(V.k[k])return;V.k[k]=1;try{L.setItem("ab_vs",JSON.stringify(V))}catch(e){}F.push([a,n]);if(!t)t=setTimeout(vai,2500)}
+if(!V.k["p|Pessoas"]){
+var r=document.referrer||"",u=(q.match(/[?&]utm_source=([^&]+)/)||[])[1]||"",A=navigator.userAgent,h="";try{h=r?new URL(r).hostname:""}catch(e){}var z=(u+" "+h).toLowerCase();
+var o=/instagram|\big\b/.test(z)||/Instagram/.test(A)||/[?&]igsh/.test(q)?"Instagram":/facebook|fb\.|\bfb\b/.test(z)||/FBAN|FBAV/.test(A)||/[?&]fbclid/.test(q)?"Facebook":/whatsapp|wa\.me/.test(z)?"WhatsApp":/google\./.test(z)?"Google":/bing|duckduckgo|yahoo|ecosia/.test(z)?"Outro buscador":!h||/acheibr\.es$/.test(h)?"Direto (digitou ou salvou)":"Outro site";
+c("p","Pessoas");c("p",antes||Object.keys(L).some(function(k){return k.indexOf("ab_v_")===0||k.indexOf("gc_")===0})?"Voltou":"Primeira vez");c("o",o);
+c("a",/iPad|Tablet/i.test(A)||(/Android/i.test(A)&&!/Mobile/i.test(A))||(/Macintosh/.test(A)&&navigator.maxTouchPoints>2)?"Tablet":/Mobi|iPhone|Android/i.test(A)?"Celular":"Computador");
+var l=(document.documentElement.lang||"pt").slice(0,2);c("i",l==="es"?"Espanhol":l==="en"?"Inglês":"Português")}
+var B=[["#menuWrap .mtPl","Ver planos"],["#menuWrap .mtAd","Anuncie aqui (menu)"],["#menuWrap .mtGr","Grupos (menu)"],["#menuWrap .mtEv","Eventos (menu)"],["#mapBt,.fxAb,.vMapa,.mpV,.mpT","Abrir o mapa"],["#mapPerto","Perto de mim"],[".locB","Cidade"],["#natSq,a[href='#cupons']","Ver cupons"],[".pil,#pTodos","Categorias"],["#fPl button,.fPc","Filtros"],["#vitAg .bts .bt","Quero anunciar"],["#vitAg .btP","Ver preços do anúncio"],["#vitAg .tmob,#vitAg .vgBt","Testar flyer"],["#cupons .cupW,#cupons .cupC","Usar cupom"],["#cupons .cupG,#cupShare","Compartilhar cupom"],["#grupos a[href*='chat.whatsapp'],#agGr .wa","Entrar no grupo"],["a.ctaN,#evD a","Cadastrar meu grupo"],["#papo a","Papo Calcinha BCN"],["#vitAnun .fcP .bt","Quero ser Premium"],["a[href*='acheibr.es/cadastro'],a[href^='/cadastro']","Cadastre seu negócio"],["#shareTop,#shareWa","Compartilhar o site"],["#lupB","Ajuda (lupinha)"],["a[href*='instagram.com/acheibr']","Instagram do achei!BR"],["a[href*='facebook.com/acheibr']","Facebook do achei!BR"]];
+document.addEventListener("click",function(e){var x=e.target;if(!e.isTrusted||!x||!x.closest)return;for(var i=0;i<B.length;i++)if(x.closest(B[i][0])){c("b",B[i][1]);return}
+var a=x.closest("#heroTop a");if(a&&a.getAttribute("href")==="#"){c("b","Busca");return}
+var k=x.closest("#bizgrid .card,#fichaOv");if(k){if(!x.closest(".pvM")||x.closest(".pvV"))c("b","Abrir um cartão");for(var y=x,j=0;y&&y!==k&&j<4;y=y.parentElement,j++){var s=(y.textContent||"").trim(),w=(y.getAttribute("href")||"");if(s.length>32)break;
+if(/^(Falar no )?WhatsApp$|^(Hablar por|Chat on) WhatsApp$/i.test(s)||/wa\.me|api\.whatsapp/.test(w)&&!/\?text=/.test(w.split("wa.me/")[1]||"")){c("b","WhatsApp do negócio");return}if(/^Instagram$/i.test(s)){c("b","Instagram do negócio");return}if(/^(Site|Web|Website)$/i.test(s)){c("b","Site do negócio");return}if(/Agendar|Reservar cita|Book/i.test(s)){c("b","Agendar");return}if(y.classList.contains("mpC")||/Como chegar|C[oó]mo llegar|directions/i.test(s)){c("b","Como chegar");return}if(/^\W*Usar\W*$/.test(s)){c("b","Usar cupom");return}}}},true);
+document.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target&&e.target.closest&&e.target.closest("#heroTop input,#busca2"))c("b","Busca")},true);
+addEventListener("pagehide",vai);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")vai()});
+}catch(e){}})()</script>
 </body></html>
