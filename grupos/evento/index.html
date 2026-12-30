@@ -69,6 +69,8 @@ textarea{min-height:96px;resize:vertical}
 <div id="repB" style="display:none">
 <div id="diasB"><label>Em quais dias da semana?</label><div class="chips dias" id="dias"><button type="button" data-v="0">Dom</button><button type="button" data-v="1">Seg</button><button type="button" data-v="2">Ter</button><button type="button" data-v="3">Qua</button><button type="button" data-v="4">Qui</button><button type="button" data-v="5">Sex</button><button type="button" data-v="6">Sáb</button></div></div>
 <label for="ate">Aparece no site até <em>(no máximo 3 meses)</em></label><input id="ate" type="date"></div>
+<label for="iniT">Quando quer que apareça no site?</label><select id="iniT" onchange="iniV()"><option value="">Assim que for aprovado</option><option value="d">A partir de um dia…</option></select>
+<div id="iniB" style="display:none"><label for="ini">A partir de que dia?</label><input id="ini" type="date"></div>
 </div>
 <div class="card"><h2><span>2</span>Onde</h2>
 <label for="lugar">Nome do lugar</label><input id="lugar" maxlength="70" placeholder="Ex.: Platja de la Mar Bella">
@@ -109,18 +111,19 @@ var TK=(new URLSearchParams(location.search).get('t')||'').toLowerCase();
 function show(id){['carr','inv','f','ok'].forEach(function(x){document.getElementById(x).style.display=x===id?'block':'none'})}
 function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
 var hoje=new Date(),max=new Date();max.setMonth(max.getMonth()+3);
-['data','ate'].forEach(function(i){var e=document.getElementById(i);e.min=iso(hoje);e.max=iso(max)});
+function iniV(){document.getElementById('iniB').style.display=document.getElementById('iniT').value?'block':'none'}
+['data','ate','ini'].forEach(function(i){var e=document.getElementById(i);e.min=iso(hoje);e.max=iso(max)});
 if(!/^[a-f0-9]{16}$/.test(TK))show('inv');else fetch(EX,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({acao:'cadastro',tipo:'evento',t:TK,consulta:1,alterar:ALT?1:'',ev:ALT})}).then(function(r){return r.json()}).then(function(j){if(j.ok){document.getElementById('gn').textContent=j.grupo+' · grátis';if(ALT)poe(j.dados);show('f')}else show('inv')}).catch(function(){show(ALT?'inv':'f')});
 chips('tipo',false);chips('pub',true);document.getElementById('pub').onmudou=function(){var o=document.getElementById('pubO').classList.contains('on');document.getElementById('pubOB').style.display=o?'block':'none';if(o)document.getElementById('pubOT').focus()};function pubL(){return sel('pub').map(function(x){return x==='Outro'?v('pubOT').replace(/,/g,' '):x}).filter(Boolean)}chips('dias',true);
 document.getElementById('tipo').onmudou=function(){document.getElementById('outroB').style.display=sel('tipo')[0]==='outros'?'block':'none'};
 document.getElementById('rep').addEventListener('change',function(){document.getElementById('repB').style.display=this.value?'block':'none';document.getElementById('diasB').style.display=this.value==='semanal'?'block':'none'});
 document.getElementById('semEnd').addEventListener('change',function(){var e=document.getElementById('end');e.disabled=this.checked;if(this.checked)e.value=''});
-document.getElementById('mais').addEventListener('click',function(e){e.preventDefault();document.getElementById('f').reset();var b=document.getElementById('bt');b.disabled=false;b.textContent=b.dataset.t;show('f');window.scrollTo(0,0)});
+document.getElementById('mais').addEventListener('click',function(e){e.preventDefault();document.getElementById('f').reset();iniV();var b=document.getElementById('bt');b.disabled=false;b.textContent=b.dataset.t;show('f');window.scrollTo(0,0)});
 /* Link para alterar um evento já enviado */
 function poe(d){var $=function(i){return document.getElementById(i)},T=d.tipoEv;ORIG=d;if(T==='encontros'&&d.tipoOutro==='Piquenique')T='piquenique';if(T==='encontros'&&d.tipoOutro==='Praia')T='praia';
  var on=function(id,L){[].forEach.call($(id).children,function(b){b.classList.toggle('on',L.indexOf(b.dataset.v)>=0)})};
  on('tipo',[T]);$('outroB').style.display=T==='outros'?'block':'none';if(T==='outros')$('outro').value=d.tipoOutro;
- var h=d.hora&&d.hora.length===4?'0'+d.hora:d.hora;$('tit').value=d.titulo;$('data').min='';$('ate').min='';$('data').value=d.data;$('hora').value=h;$('rep').value=d.rep;$('repB').style.display=d.rep?'block':'none';$('diasB').style.display=d.rep==='semanal'?'block':'none';on('dias',d.dias.split(','));$('ate').value=d.ate;
+ var h=d.hora&&d.hora.length===4?'0'+d.hora:d.hora;$('tit').value=d.titulo;$('data').min='';$('ate').min='';$('data').value=d.data;$('hora').value=h;$('rep').value=d.rep;$('repB').style.display=d.rep?'block':'none';$('diasB').style.display=d.rep==='semanal'?'block':'none';on('dias',d.dias.split(','));$('ate').value=d.ate;$('ini').min='';$('ini').value=d.ini||'';$('iniT').value=d.ini?'d':'';iniV();
  $('lugar').value=d.lugar;$('end').value=d.end;$('semEnd').checked=!d.end;$('end').disabled=!d.end;$('ref').value=d.ref;$('cp').value=d.cp;$('cid').value=d.cidade;$('pes').value=d.pessoas;$('acomp').value=d.acomp||'Sim';
  var P=d.publico.split(/,\s*/).filter(Boolean),K=[].map.call($('pub').children,function(b){return b.dataset.v}),X=P.filter(function(p){return K.indexOf(p)<0});on('pub',P.concat(X.length?['Outro']:[]));$('pubOB').style.display=X.length?'block':'none';$('pubOT').value=X.join(' ');
  $('nac').value=d.nac==='Só brasileiros'?'Só brasileiros (e brasileiras)':d.nac;$('link').value=d.link;$('obs').value=d.obs;$('c1').checked=true;
@@ -129,7 +132,9 @@ function poe(d){var $=function(i){return document.getElementById(i)},T=d.tipoEv;
 document.getElementById('pub').addEventListener('click',function(e){var t=e.target.closest('button');if(!t||!t.classList.contains('on'))return;var X=['Aberto a todos','Só mulheres 💛','Só homens'];if(X.indexOf(t.dataset.v)<0)return;[].forEach.call(this.children,function(b){if(b!==t&&X.indexOf(b.dataset.v)>=0)b.classList.remove('on')})});
 document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();erro('');
  var t=sel('tipo')[0],rep=v('rep'),dias=rep==='semanal'?sel('dias').map(Number):[];
- var d={acao:'cadastro',tipo:'evento',t:TK,hp:v('hp'),titulo:v('tit'),tipoEv:t==='piquenique'||t==='praia'?'encontros':t,tipoOutro:t==='outros'?v('outro'):t==='piquenique'?'Piquenique':t==='praia'?'Praia':'',data:v('data'),hora:v('hora'),rep:rep,dias:dias,ate:rep?v('ate'):'',lugar:v('lugar'),end:v('end'),ref:v('ref'),cp:v('cp'),cidade:v('cid'),pessoas:v('pes'),acomp:v('acomp'),publico:pubL(),nac:v('nac'),link:v('link'),obs:v('obs'),gratis:document.getElementById('c1').checked?'sim':''};
+ var d={acao:'cadastro',tipo:'evento',t:TK,hp:v('hp'),titulo:v('tit'),tipoEv:t==='piquenique'||t==='praia'?'encontros':t,tipoOutro:t==='outros'?v('outro'):t==='piquenique'?'Piquenique':t==='praia'?'Praia':'',data:v('data'),hora:v('hora'),rep:rep,dias:dias,ate:rep?v('ate'):'',ini:v('iniT')?v('ini'):'',lugar:v('lugar'),end:v('end'),ref:v('ref'),cp:v('cp'),cidade:v('cid'),pessoas:v('pes'),acomp:v('acomp'),publico:pubL(),nac:v('nac'),link:v('link'),obs:v('obs'),gratis:document.getElementById('c1').checked?'sim':''};
+ if(v('iniT')&&!d.ini)return erro('Escolha o dia em que o evento começa a aparecer no site.');
+ if(d.ini&&d.data&&d.ini>(d.ate||d.data))return erro('O dia de aparecer no site precisa ser antes do evento.');
  if(!d.titulo)return erro('Escreva o título do evento.');
  if(!t)return erro('Escolha o tipo do evento.');
  if(!d.data)return erro('Escolha a data.');
