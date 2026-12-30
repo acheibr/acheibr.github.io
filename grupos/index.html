@@ -124,7 +124,7 @@ main{display:block;position:relative;margin-top:-78px!important;padding-bottom:9
 <div id="rev"><div class="card"><h2>Confira antes de enviar</h2><p class="ds">Está tudo certo? Se não, volte e corrija.</p><dl id="revL"></dl>
 <p class="err" id="errR"></p><div class="na"><button type="button" class="bt o" id="voltaF">Voltar e corrigir</button><button type="button" class="bt" id="confF" data-t="Está certo, enviar">Está certo, enviar</button></div><p class="nota" id="notaF">O grupo aparece no site em poucos minutos.</p></div></div>
 <div class="ok" id="ok"><h2>Seu grupo está no ar! 🎉</h2><p>Obrigada por fazer parte do achei!BR.<br>Ele aparece no site em poucos minutos.</p>
-<div id="okM"><h3>O grupo faz eventos?</h3><div class="okE"><div><b>Gratuitos</b><span>Publique de graça na Agenda, com o link que enviamos por e-mail.</span></div><div><b>Pagos</b><span>Divulgue com um anúncio no site.</span><a class="lkA" href="https://acheibr.es/#vitAg">Ver anúncios</a></div></div>
+<div id="okM"><div class="okL"><h3>O link do seu grupo no achei!BR</h3><p>Compartilhe com os amigos para mais gente entrar no grupo. Assim você também dá uma força para o guia. 💛</p><input id="okLk" readonly aria-label="Link do grupo"><div class="okB"><button type="button" id="okC">Copiar link</button><button type="button" id="okS">Compartilhar</button></div><a class="lkI" href="https://www.instagram.com/acheibr.es/" target="_blank" rel="noopener">Siga o @acheibr.es no Instagram</a></div><h3>O grupo faz eventos?</h3><div class="okE"><div><b>Gratuitos</b><span>Publique de graça na Agenda, com o link que enviamos por e-mail.</span></div><div><b>Pagos</b><span>Divulgue com um anúncio no site.</span><a class="lkA" href="https://acheibr.es/#vitAg">Ver anúncios</a></div></div>
 <h3>Precisa corrigir algo?</h3><p>Enviamos um e-mail com o link para alterar e o dos eventos.<br>Olhe também no spam.</p></div>
 <a href="https://acheibr.es/#grupos">Voltar ao achei!BR</a></div>
 </div>
@@ -219,4 +219,13 @@ function monta(){var some=$('ok').style.display==='block'||$('carrA').style.disp
 lugar();monta();if(mq.addEventListener)mq.addEventListener('change',function(){lugar();monta()});
 ['input','click','change'].forEach(function(e){document.addEventListener(e,function(){setTimeout(monta,0)})});setInterval(monta,400)})();
 </script>
-</body></html>
+<style>/* 30/12: link do grupo para compartilhar */
+.okL{background:linear-gradient(#F4F7FF,#E3EBFF);border:1.5px solid #A9BDF3;border-radius:18px;padding:4px 18px 18px;max-width:520px;margin:0 auto;box-sizing:border-box}.okL h3{font-weight:400;font-size:23px;margin:16px 0 6px}.okL p{margin:0 0 12px}
+.okL input{width:100%;box-sizing:border-box;text-align:center;border:1.5px solid #A9BDF3;border-radius:12px;padding:11px;font:500 15px Outfit,system-ui,sans-serif;color:#2246C6;background:#fff;text-overflow:ellipsis}
+.okB{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.okB button{border:0;border-radius:12px;min-height:46px;font:600 16px Outfit,system-ui,sans-serif;cursor:pointer;background:#2246C6;color:#fff}.okB #okS{background:#FFD95E;color:#14213D}
+.ok .okL a.lkI{display:inline-block;background:none;color:#2246C6;padding:0;margin:14px 0 0;border-radius:0;font:600 15px Outfit,system-ui,sans-serif;text-decoration:underline}</style>
+<script>(function(){var $=function(i){return document.getElementById(i)},sg=function(t){return String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")},p0=passo,nm="";
+passo=function(n){p0(n);if(n===4){nm=letraN(v("nome"));$("okLk").value="https://acheibr.es/?g="+sg(nm)+"#grupos"}};
+$("okLk").onclick=function(){this.select()};
+$("okC").onclick=function(){var b=this,i=$("okLk"),f=function(){b.textContent="Copiado ✓";setTimeout(function(){b.textContent="Copiar link"},2500)},x=function(){i.select();try{document.execCommand("copy");f()}catch(e){}};navigator.clipboard?navigator.clipboard.writeText(i.value).then(f,x):x()};
+$("okS").onclick=function(){var t="O nosso grupo "+nm+" está no achei!BR, o guia dos brasileiros em Barcelona 💛 Entre por aqui:",u=$("okLk").value;if(navigator.share&&!matchMedia("(hover:hover) and (pointer:fine)").matches)navigator.share({text:t,url:u}).catch(function(){});else window.open("https://wa.me/?text="+encodeURIComponent(t+" "+u),"_blank")}})()</script></body></html>
