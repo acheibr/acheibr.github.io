@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://acheibr.es/sitemap.xml
