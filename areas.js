@@ -46,11 +46,44 @@ if(!any)return null;if(hoje.some(([a,b])=>mn>=a&&mn<b))return{on:true};const pr=
 window.hAbre=function(t){if(!window.hStat||!t)return"Fechado";const r=hStat(t);if(!r||r.on)return"Fechado";if(r.abre)return"Abre "+r.abre;let n;try{n=new Date(new Date().toLocaleString("en-US",{timeZone:"Europe/Madrid"}))}catch(e){n=new Date()}const DN=["dom","seg","ter","qua","qui","sex","sáb"];for(let k=1;k<=7;k++){const d=new Date(n);d.setDate(n.getDate()+k);d.setHours(0,0,0,0);const q=hStat(t,d);if(q&&q.on)return"Abre "+(k==1?"amanhã":DN[d.getDay()])+" 0h";if(q&&q.abre)return"Abre "+(k==1?"amanhã":DN[d.getDay()])+" "+q.abre}return"Fechado"};
 function AJI(u,a){return `<img src="${u}" alt="" loading="lazy" style="position:absolute;inset:4px;width:calc(100% - 8px);height:calc(100% - 8px);object-fit:contain;transform:translate(${a.x}%,${a.y}%) scale(${a.z})${a.r?`;clip-path:circle(calc(min(50cqw,50cqh) * ${a.r/100}))`:""}${a.m?";mix-blend-mode:multiply":""}">`}
 function AJB(u,a){return a?`position:relative;overflow:hidden;isolation:isolate;container-type:size;background:${a.c?a.c:`url('${u}') 0 0/9000% 9000% no-repeat,#FFFFFF`}`:""}
+function _nz(t){return (t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/@/g,' ').replace(/y/g,'i').replace(/\s+/g,' ').trim()}
+const hay=x=>" "+_nz(x.n+" "+x.a+" "+x.c+" "+(x.tv||"")+" "+(x.s||"")+" "+(x.obs||"")).replace(/[^a-z0-9]+/g," ");
+const tem=(x,L)=>{const h=hay(x);return L.some(w=>h.includes(" "+w))};
+const LANG=["idioma","ingles","english","espanhol","castelhan","catala","frances","alema","language"],ENS=["aula","professor","teacher","clase","classe","lesson","academ","curso de ingles","curso de espanhol","curso de idioma","conversac"];
+const AREA=x=>_nz(x.a||"");const temA=(x,l)=>AREA(x).includes(_nz(l));const PL=[
+["Restaurantes e lanches","🍽️",x=>x.c==="Alimentação"&&tem(x,["restaurante","lanchonete","lanche","pastel","acai","hamburg","pizza","churrasc","boteco","petisco","cafeter","feijoada","prato"])],
+["Marmitas e comida caseira","🍱",x=>tem(x,["marmita","comida caseira","refeic"])],
+["Bolos, doces e salgados","🎂",x=>x.c==="Alimentação"&&tem(x,["bolo","doce","docinho","confeitar","brigadeiro","torta","reposter","cake","sobremesa","salgad","empada","cuca"])],
+["Unhas","💅",x=>tem(x,["unha","manicure","pedicure","esmalta","nail"])],
+["Cabelo","✂️",x=>x.c==="Beleza"&&tem(x,["cabel","cabeleireir","escova","alisament","alisado","mecha","balayage","keratina","queratina","progressiva","tranca","corte feminino","corte masculino","barbeir"])],
+["Massagem e fisioterapia","💆",x=>x.c==="Massagem e fisioterapia"],
+["Estética","✨",x=>x.c!=="Alimentação"&&tem(x,["estetic","laser","depila","epila","limpeza de pele","limpeza facial","micropigment","sobrancelh","cilio","massag","masaje","drenag","peeling","microneedl","skin"])],
+["Maquiagem","💄",x=>tem(x,["maquiag","makeup","make up"])],
+["Tatuagem e piercing","🖋️",x=>x.c==="Tatuagem e piercing"],
+["Cosméticos e perfumes","🧴",x=>tem(x,["boticario","cosmetic","perfum","natura "])],
+["Saúde e bem-estar","🌿",x=>x.c==="Saúde"],
+["Consultoria e carreira","💼",x=>(x.c==="Outros"||x.c==="Serviços"||x.c==="Consultoria e carreira")&&tem(x,["consultor","assessor","carreira","curricul","linkedin","emprego","recoloca","entrevista de trabalho","licenca de atividade","abrir negocio"])],
+["Idiomas e educação","📚",x=>x.c==="Educação"||(x.c!=="Beleza"&&tem(x,LANG)&&tem(x,ENS))],
+["Cuidados: babá / idosos","👶",x=>tem(x,["baba","cuidadora","cuidador","idosos","recreac"])],
+["Limpeza","🧽",x=>x.c==="Serviços"&&tem(x,["limpeza","limpieza","faxina","higieniza"])],
+["Arquitetura e interiores","📐",x=>tem(x,["arquitet","arquitect","design de interiores","interiorismo"])],
+["Reformas de casa e pintura","🏠",x=>tem(x,["reforma","pintura","pintor","construc","eletricist","encanad","pedreir","faz tudo","manutenc"])],
+["Presentes e decoração","🎁",x=>x.c==="Presentes e Decoração"],
+["Personalizados e gráfica","👕",x=>tem(x,["personaliz","camiseta","camisa","caneca","brinde","grafica","uniforme","flyer"])],
+["Fotografia e vídeo","📸",x=>tem(x,["fotograf","ensaio fotog","filmagem"])],
+["Marketing e redes sociais","📱",x=>tem(x,["marketing","social media","redes sociais","trafego pago"])],
+["Festas e eventos","🎉",x=>x.c==="Festas e Eventos"],
+["Moda","👗",x=>x.c==="Moda"],
+["Contador e gestoria","📑",x=>tem(x,["contab","contador","gestoria","impost"])],
+["Pets","🐾",x=>x.c==="Pets"||tem(x,["pet shop","petshop","banho e tosa","adestra","veterinar","hospedagem de cachorro","hotel para cachorro"])],
+["Viagens e transporte","✈️",x=>x.c==="Viagens"||tem(x,["viage","turism","transfer","traslad","aeroport","aeropuert"])]];{const O=["Restaurantes e lanches","Marmitas e comida caseira","Bolos, doces e salgados","Festas e eventos","Unhas","Cabelo","Estética","Massagem e fisioterapia","Saúde e bem-estar","Maquiagem","Tatuagem e piercing","Cosméticos e perfumes","Moda","Presentes e decoração","Personalizados e gráfica","Fotografia e vídeo","Marketing e redes sociais","Contador e gestoria","Pets","Viagens e transporte","Cuidados: babá / idosos","Limpeza","Idiomas e educação","Arquitetura e interiores","Reformas de casa e pintura"];PL.sort((a,b)=>{const x=O.indexOf(a[0]),y=O.indexOf(b[0]);return (x<0?99:x)-(y<0?99:y)})}
+const novoA=x=>PL.some(([l])=>temA(x,l));
+const PILS_=PL.map(([lab,em,old])=>({lab,em,f:lab==="Consultoria e carreira"?(x=>(novoA(x)&&temA(x,lab))||old(x)):(x=>novoA(x)?temA(x,lab):old(x))}));
+const norm_=function(x){/* 22/12/2026 · consultorias e carreira com etiqueta própria em vez de Outros/Serviços */if(x.c==="Outros"||x.c==="Serviços"){var t=JSON.stringify(x).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");if(/consultor|assessor|carreira|curricul|linkedin|recoloca|entrevista de trabalho|engenhar|projetos? de atividade|traspass|licenca de atividade|abrir negocio/.test(t))x.c="Consultoria e carreira"}/* 28/12: tatuadores com parte propria */if(/tatua|tattoo|piercing/i.test(x.a||"")||((x.c==="Outros"||x.c==="Serviços")&&/tatua|tattoo|piercing/i.test([x.n,x.a,x.s,x.obs].join(" "))))x.c="Tatuagem e piercing";/* 28/12: massagem e fisioterapia com parte propria */var zf=function(v){return String(v||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim()},RF=/massag|masaj|masaje|fisio|kinesi|quinesi|osteopat|quiropra/;if(/massagem e fisio/.test(zf(x.a))||(/^(estetica|saude)/.test(zf(x.a))&&(RF.test(zf(x.n))||RF.test(zf(x.s).split(/[,;·]/)[0])))){x.a="Massagem e fisioterapia";x.c="Massagem e fisioterapia"}return x};
 
 const z=t=>String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
 const esc=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const slug=t=>z(t).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
-const RF=/massag|masaj|fisio|kinesi|quinesi|osteopat|quiropra/;
 const AR={
  unhas:{t:/\bunhas\b/,k:/manicure|pedicure|unha|esmalt|gel\b/},
  cabelo:{t:/\bcabelo/,k:/cabel|alis|kerat|querat|mecha|balay|color|corte|escova|hidrat|botox cap|extens|pentead|progress|selagem|queda/},
@@ -58,12 +91,13 @@ const AR={
  limpeza:{t:/\blimpeza/,k:/limp|higien|organiz|obra/},
  estetica:{t:/\bestetica/,k:/depil|pele|facial|faciais|laser|cilio|sobrancel|cejas|peel|micro|estria|drena|corpor|massag|masaj|henna|renna|led|skin|glass/},
  massagem:{t:/massagem e fisio/,k:/./}};
-const ehMass=x=>AR.massagem.t.test(z(x.a))||(/^(estetica|saude)/.test(z(x.a).trim())&&(RF.test(z(x.n))||RF.test(z(x.s).split(/[,;·]/)[0])));
-const daArea=(x,k)=>k==="massagem"?ehMass(x):AR[k].t.test(z(x.a))&&!(k==="estetica"&&ehMass(x));
+/* área → mesmo filtro das bolinhas do site */
+const ROT={unhas:"Unhas",cabelo:"Cabelo",bolos:"Bolos, doces e salgados",limpeza:"Limpeza",estetica:"Estética",massagem:"Massagem e fisioterapia",saude:"Saúde e bem-estar",restaurantes:"Restaurantes e lanches",marmitas:"Marmitas e comida caseira",festas:"Festas e eventos",maquiagem:"Maquiagem",tatuagem:"Tatuagem e piercing",cosmeticos:"Cosméticos e perfumes",moda:"Moda",presentes:"Presentes e decoração",personalizados:"Personalizados e gráfica",fotografia:"Fotografia e vídeo",marketing:"Marketing e redes sociais",contador:"Contador e gestoria",pets:"Pets",viagens:"Viagens e transporte",baba:"Cuidados: babá / idosos",idiomas:"Idiomas e educação",arquitetura:"Arquitetura e interiores",reformas:"Reformas de casa e pintura",consultoria:"Consultoria e carreira"};
+const daArea=(x,k)=>{const p=PILS_.find(p=>p.lab===ROT[k]);return !!p&&!!p.f(x)};
 function corta(t,n){t=t.trim();return t.length<=n?t:t.slice(0,n).replace(/\s+\S*$/,"").replace(/[\s.,;:!(]+$/,"")+"…"}
 function texto(x,k){
  const s=String(x.s||"").replace(/\s*(\.\.+|…)\s*,?\s*/g,", ").trim(),mu=/,/.test(x.a)&&!/\(/.test(x.a)&&k!=="bolos";let it=s.split(/,\s*(?![^(]*\))/).map(v=>v.trim().replace(/[.,;]+$/,"")).filter(v=>v&&!/^etc$/i.test(v));
- const h=it.filter(v=>AR[k].k.test(z(v)));if(h.length&&mu)it=h;else it=[...h,...it.filter(v=>!h.includes(v))];
+ const h=AR[k]?it.filter(v=>AR[k].k.test(z(v))):it;if(AR[k]&&h.length&&mu)it=h;else it=[...h,...it.filter(v=>!h.includes(v))];
  let t="";for(const v of it){if(t&&(t+", "+v).length>125)break;t+=(t?", ":"")+v}
  if(!h.length||(t.length<26&&!mu)||/^todos os tipos/i.test(t)){const o=String(x.obs||"").replace(/\+?\d[\d ]{7,}\d/g,"").replace(/\s*\n\s*/g,". ").replace(/\.\s*\./g,".").replace(/\s+([,.])/g,"$1").replace(/\s+/g," ").trim();if(o.length>t.length)t=o}
  t=corta(t,135);return t?t[0].toUpperCase()+t.slice(1)+(/[.…!?]$/.test(t)?"":"."):""}
@@ -75,7 +109,6 @@ function wa(x){const t=(x.w||"").split(/[\/|;]| e /).map(t=>t.replace(/\D/g,""))
 const IW='<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.800 3 2.600 6.400 2.600 10.700c0 2.500 1.400 4.700 3.700 6.100-.1 1.200-.6 2.400-1.500 3.400 1.900-.2 3.600-.9 4.900-2 .7.1 1.500.2 2.300.2 5.200 0 9.400-3.400 9.400-7.700S17.200 3 12 3z" fill="#fff"/><g fill="#1FA855"><circle cx="8" cy="10.800" r="1.250"/><circle cx="12" cy="10.800" r="1.250"/><circle cx="16" cy="10.800" r="1.250"/></g></svg>',
 IG='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.500" cy="6.500" r=".8" fill="currentColor"/></svg>',
 SH='<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#2246C6" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.600 13.500l6.800 4M15.400 6.500l-6.800 4"/></svg>';
-const ROT={unhas:"Unhas",cabelo:"Cabelo",bolos:"Bolos, doces e salgados",limpeza:"Limpeza",estetica:"Estética",massagem:"Massagem e fisioterapia"};
 function estado(x){const m=x.modos||[];if(m.length&&m.every(v=>/Online/.test(v)))return["onl","Online"];if(!x.hor)return null;let r=null;try{r=hStat(x.hor)}catch(e){}if(!r)return null;return r.on?["on","Aberto"]:["off",hAbre(x.hor)]}
 function fita(x){if(!x.pr)return"";const t=String(x.pr.r||x.pr.f||"").replace(/^🎁 /,"").split(" · ")[0].trim();return t?'<span class="fita" title="'+esc(x.pr.t+(x.pr.ate?" · até "+x.pr.ate:""))+'"><i></i><i></i><b>'+esc(t)+'</b></span>':""}
 /* cartão igual ao do site: Premium azul, Básico clarinho. vivo=false: escrito na página, sem telefone */
@@ -89,13 +122,13 @@ function card(x,k,vivo){const u="/?n="+slug(x.n),n=x.n.trim(),pm=x.ok||x.emp,w=v
  return '<article class="ba"><em>✓ BÁSICO</em>'+im+'<div class="nm">'+nome+'<small>'+esc(ROT[k])+'</small>'+sv+'<p class="lo">'+esc(mo)+'</p><p class="lo">📍 '+esc(l)+'</p></div>'+fita(x)+bot+'</article>'}
 function lista(csv,k){const R=_csv(csv),h=R[0].map(_n),g=h.findIndex(v=>v.indexOf("aparecer no google")===0),nm=h.findIndex(v=>v.indexOf("nome do negocio")===0);
  const fora=new Set(g<0?[]:R.slice(1).filter(r=>/^n/i.test(_n(r[g]))).map(r=>_n(r[nm])));
- return _negocios(R).filter(x=>!fora.has(_n(x.n))&&daArea(x,k))}
+ return _negocios(R).map(norm_).filter(x=>!fora.has(_n(x.n))&&daArea(x,k))}
 const ord=L=>L.map(x=>[(x.emp?0:x.ok?1:2)+Math.random()*.9,x]).sort((a,b)=>a[0]-b[0]).map(v=>v[1]);
 const todos=t=>_negocios(_csv(t)).length;
-const api={todos,lista,card,ord,onde,texto,daArea,slug,AR};
+const api={todos,ROT,lista,card,ord,onde,texto,daArea,slug,AR};
 if(typeof module!=="undefined"&&module.exports){module.exports=api;return}
 window.acheiAreas=api;
-window.acheiVivo=(t,doc)=>{const e=doc.getElementById("lista"),K=e.dataset.area,L=ord(lista(t,K));if(L.length)e.innerHTML=L.map(x=>card(x,K,true)).join("");doc.querySelectorAll("[data-c]").forEach(b=>{const q=b.dataset.c==="tudo"?_negocios(_csv(t)).length:lista(t,b.dataset.c).length;if(q)b.textContent=q})};
+window.acheiVivo=(t,doc)=>{const e=doc.getElementById("lista"),K=e.dataset.area,L=ord(lista(t,K));if(todos(t)>10)e.innerHTML=L.map(x=>card(x,K,true)).join("");doc.querySelectorAll("[data-c]").forEach(b=>{const q=b.dataset.c==="tudo"?_negocios(_csv(t)).length:lista(t,b.dataset.c).length;if(q)b.textContent=q})};
 if(!window.__semrede)fetch("https://docs.google.com/spreadsheets/d/e/2PACX-1vTc0kq5yHCbxRU2aqVcil19asOjla4YAFFBDY07HCz1sBdCL7zfvTq5Guv66pJvoK9nlYHGIW-qNPMn/pub?gid=105841634&single=true&output=csv&t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():Promise.reject()).then(t=>acheiVivo(t,document)).catch(()=>{});
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("button.cp");if(!b)return;const u=location.origin+b.dataset.u,t="Olha o que eu achei! *"+b.dataset.t+"* em Barcelona:";if(navigator.share)navigator.share({text:t,url:u}).catch(()=>{});else window.open("https://wa.me/?text="+encodeURIComponent(t+"\n"+u),"_blank","noopener")});
 /* conta o toque no WhatsApp: 1 por pessoa, por negócio, por dia, igual ao site */
