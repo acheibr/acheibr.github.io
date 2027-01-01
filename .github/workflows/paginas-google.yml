@@ -1,0 +1,31 @@
+# Uma vez por dia lê a planilha e atualiza as páginas por área e o sitemap.
+name: Atualizar paginas do Google
+on:
+  schedule:
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["areas.js", "paginas-google/**", ".github/workflows/paginas-google.yml"]
+permissions:
+  contents: write
+  pages: write
+concurrency: paginas-google
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: node paginas-google/gerar.js .
+      - name: Guardar se mudou
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "robo achei!BR"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- '*.html' sitemap.xml
+          if git diff --cached --quiet; then echo "nada mudou"; exit 0; fi
+          git commit -q -m "Páginas do Google atualizadas"
+          git pull -q --rebase origin main && git push -q
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "o GitHub publica sozinho"
