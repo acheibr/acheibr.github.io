@@ -30,7 +30,7 @@ h2 i{width:10px;height:10px;border-radius:50%;background:var(--c);display:inline
 .kp{grid-template-columns:repeat(4,1fr);gap:7px;margin:0 0 6px}.k{border-radius:12px;padding:7px 2px 7px;border-top-width:2px}.k b{font-size:21px;line-height:1.1}.k span{font-size:10px;margin-top:2px}
 @media(min-width:701px){.kp{grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}.it{flex-wrap:wrap}.it .tx{min-width:110px}#tot b{font-size:28px}#tot span{font-size:12px}.k span{font-size:10px}}
 .bqW{position:relative}.bqW button{position:absolute;right:7px;top:50%;transform:translateY(-50%);width:34px;height:34px;border:0;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font:600 15px Inter,sans-serif;cursor:pointer;display:none}
-.av{position:relative}.fc{position:absolute;inset:0;border-radius:inherit;overflow:hidden;background:#fff}.fc img{width:100%;height:100%;object-fit:contain;display:block}
+.av{position:relative}.fc{position:absolute;inset:0;border-radius:inherit;overflow:hidden;background:#fff;container-type:size;isolation:isolate}.fc img{width:100%;height:100%;object-fit:contain;display:block}
 #ajSt{font:600 13px/1.4 Inter,sans-serif;text-align:center;min-height:18px}
 #ajAv{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:120;background:#F5EFDF;color:#14213D;border-radius:99px;padding:11px 18px;font:600 13px/1.3 Inter,sans-serif;box-shadow:0 8px 26px rgba(0,0,0,.45);width:max-content;max-width:88vw;text-align:center}
 .todF{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 14px}.todF button{cursor:pointer;border:1px solid rgba(255,255,255,.28);background:transparent;color:#fff;border-radius:99px;padding:8px 14px;font:600 13px Inter,sans-serif}.todF .on{background:#FFD95E;border-color:#FFD95E;color:#14213D}
@@ -51,7 +51,7 @@ h2 i{width:10px;height:10px;border-radius:50%;background:var(--c);display:inline
 <div id="tot"></div><div class="kp" id="kp"></div>
 <div id="secs"></div>
 </div>
-<script>/* 02/01/2027: fotos com fundo trocado. id da foto no Drive -> arquivo no site */window.FTR={"1tzTsASmkokWO1FOEnje2Xl_dlnUdRhn0":"https://acheibr.es/fotos/bianca.jpg"};</script>
+<script>window.FTR={}</script><script src="/fotos/lista.js"></script>
 <script>function KT(tp,pv){tp=String(tp||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").trim();pv=String(pv||"");if(/nao quero|nenhum/.test(tp))return "nao quero";if(/brinde|presente/.test(tp))return "brinde";if(/compre|ganhe|2 ?(por|x) ?1|leve/.test(tp))return "ganhe";if(/frete/.test(tp))return "frete";if(/€|euro|dinheiro|bonus/.test(tp))return "bonus";if(/%|porcent|desconto/.test(tp))return (/€/.test(pv)&&!/%/.test(pv))?"bonus":"desconto";if(/grat|primeir/.test(tp))return "gratis";if(!tp){if(/%/.test(pv))return "desconto";if(/€/.test(pv))return "bonus";return ""}return "?"}</script>
 <script>
 const SENHA="achei26";
@@ -124,7 +124,7 @@ async function ajSalvar(i){const x=AJL[i],b=document.getElementById("ajS"),st=do
 function ajVigia(){clearTimeout(window._ajV);if(!Object.keys(ajPend()).length)return;window._ajV=setTimeout(async()=>{try{const R=csv(await fetch(CSV+"&t="+Date.now(),{cache:"no-store"}).then(r=>r.text())),h=R[0].map(nz),n=h.findIndex(q=>q.indexOf("nome do negocio")===0),a=h.findIndex(q=>q.indexOf("ajuste foto")===0||q.indexOf("ajuste da foto")===0),ok=[];
  ajPend(o=>{R.slice(1).forEach(r=>{const nm=_nomeP(r[n]),s=slug(nm);if(o[s]&&(r[a]||"").trim()===o[s].c){delete o[s];ok.push(nm)}});Object.keys(o).forEach(s=>{if(Date.now()-o[s].t>36e5)delete o[s]})});if(ok.length)ajAviso("✅ "+ok.join(", ")+": a foto já está atualizada no site!",15000)}catch(e){}ajVigia()},30000)}
 /* miniatura igual ao site, com o ajuste salvo */
-function fotoC(x,u){const q=(x.aj||"").trim();if(!/^z/i.test(q))return "";const v=(k,d)=>{const m=q.match(new RegExp("(?:^|\\s)"+k+"\\s*(-?[\\d.]+)","i"));return m?+m[1]:d},c=(q.match(/c\s*(#[0-9a-f]{6})/i)||[])[1]||"#fff",m=/(?:^|\s)m(?=\s|$)/i.test(q);return `<span class="fc" style="background:${c}"><img src="${u}" alt="" style="transform:translate(${v("x",0)}%,${v("y",0)}%) scale(${v("z",1)})${m?";mix-blend-mode:multiply":""}"></span>`}
+function fotoC(x,u){const q=/^\s*z/i.test(x.aj||"")?x.aj.trim():"";u=x.big||u;const v=(k,d)=>{const m=q.match(new RegExp("(?:^|\\s)"+k+"\\s*(-?[\\d.]+)","i"));return m?+m[1]:d},c=(q.match(/c\s*(#[0-9a-f]{6})/i)||[])[1],m=/(?:^|\s)m(?=\s|$)/i.test(q),R=q.match(/(?:^|\s)r(\d{2,3})?(?=\s|$)/i);return `<span class="fc" style="background:${c||`url('${u}') 0 0/9000% 9000% no-repeat,#fff`}"><img loading="lazy" src="${u}" alt="" style="transform:translate(${v("x",0)}%,${v("y",0)}%) scale(${v("z",1)})${m?";mix-blend-mode:multiply":""}${R?`;clip-path:circle(calc(min(50cqw,50cqh) * ${(+R[1]||100)/100}))`:""}"></span>`}
 async function carregar(){
  let t;try{t=await fetch(CSV+"&t="+Date.now(),{cache:"no-store"}).then(r=>r.text())}catch(e){document.getElementById("upd").textContent="Não consegui ler a planilha. Toque em Atualizar.";return}
  const R=csv(t),h=R[0].map(nz);const col=(...k)=>{for(const a of k){const i=h.findIndex(x=>x.indexOf(a)===0);if(i>=0)return i}return -1};
